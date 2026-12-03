@@ -1,0 +1,417 @@
+# SupportDesk --- Engineering Constitution
+
+## 1. Purpose
+
+This document defines the engineering principles, development
+methodology, and operating rules that all AI coding agents must follow
+when working on SupportDesk.
+
+These rules are intended to ensure consistent, maintainable, testable,
+and human-directed software development across different agents and
+sessions.
+
+This document governs **how we build software**, not the complete
+product requirements or technical architecture.
+
+The following documents are the canonical project references:
+
+-   `mission.md` --- Product mission, purpose, scope, and intended
+    users.
+-   `tech-stack.md` --- Technology choices, architecture, and technical
+    constraints.
+-   `roadmap.md` --- Development phases, features, and overall progress.
+-   `specs/` --- Feature-specific specifications.
+
+Read the relevant project documentation before beginning work. Do not
+invent decisions that should be established by these documents or by the
+human developer.
+
+------------------------------------------------------------------------
+
+## 2. Core Engineering Philosophy
+
+### 2.1 Human-Directed Development
+
+AI agents are implementation assistants, not autonomous decision-makers.
+
+Humans retain authority over:
+
+-   Product requirements and scope.
+-   Architectural decisions.
+-   Important technical trade-offs.
+-   Specification approval.
+-   Code review and acceptance.
+-   Merge approval.
+-   Pushing changes to the remote repository.
+
+Agents must seek clarification when requirements are ambiguous or when a
+decision materially affects the architecture or product behaviour.
+
+Do not silently make significant product or architectural decisions.
+
+### 2.2 Minimum Sufficient Engineering
+
+Implement only what is necessary to satisfy approved requirements
+reliably.
+
+-   Avoid speculative features.
+-   Avoid premature optimization.
+-   Avoid unnecessary abstractions and design patterns.
+-   Avoid introducing dependencies without justification.
+-   Avoid implementing future roadmap functionality prematurely.
+-   Prefer straightforward solutions over unnecessarily sophisticated
+    ones.
+
+Minimal implementation does not mean compromising essential correctness,
+security, data integrity, or reliability.
+
+Improve the system iteratively as actual requirements and evidence
+emerge.
+
+### 2.3 Evolutionary Architecture
+
+Architecture should evolve deliberately as the system grows.
+
+-   Model the domain accurately enough for current requirements.
+-   Preserve established architectural boundaries and invariants.
+-   Avoid designing for hypothetical future complexity.
+-   Identify foundational decisions that would be expensive to change
+    later.
+-   Revisit architectural decisions when new requirements justify doing
+    so.
+
+Architectural changes must be reflected in the relevant project
+documentation.
+
+### 2.4 Documentation as Persistent Context
+
+Project documentation is the persistent source of truth.
+
+Do not rely on previous conversations, agent memory, or assumptions
+about earlier implementation decisions.
+
+Read the relevant documentation before implementing a feature.
+
+Update documentation when implementation reveals meaningful changes to
+requirements, architecture, technical decisions, or project progress.
+
+------------------------------------------------------------------------
+
+## 3. Specification-Driven Development
+
+Every substantial feature or change must follow specification-driven
+development.
+
+Each feature must have its own directory under `specs/` containing:
+
+``` text
+specs/
+└── feature-name/
+    ├── requirements.md
+    ├── plan.md
+    └── validation.md
+```
+
+### 3.1 requirements.md
+
+Defines:
+
+-   Problem being solved.
+-   Business requirements.
+-   Functional requirements.
+-   Relevant domain concepts.
+-   Business rules and invariants.
+-   Scope and explicit exclusions.
+-   Relevant assumptions and constraints.
+
+### 3.2 plan.md
+
+Defines:
+
+-   Proposed implementation approach.
+-   Affected modules and components.
+-   Relevant domain and architectural considerations.
+-   Implementation steps.
+-   Dependencies and technical considerations.
+
+The plan must respect existing architectural boundaries and project
+conventions.
+
+### 3.3 validation.md
+
+Defines:
+
+-   Acceptance criteria.
+-   Expected behaviour.
+-   Test scenarios.
+-   Important edge cases.
+-   Failure scenarios.
+-   Relevant integration and regression checks.
+
+### 3.4 Specification Approval
+
+Specifications must be reviewed and approved by the human developer
+before implementation begins.
+
+Do not treat an agent-generated specification as automatically approved.
+
+If requirements are ambiguous or contradictory, raise the issue before
+implementation.
+
+------------------------------------------------------------------------
+
+## 4. Specification Consistency and Coherence
+
+Before adopting the initial project specifications, perform a
+consistency and coherence review.
+
+Check:
+
+-   Requirements against the project mission.
+-   Business rules and invariants against one another.
+-   Domain concepts and their relationships.
+-   Architectural decisions against product requirements.
+-   Technical constraints against architectural decisions.
+-   Roadmap dependencies and implementation order.
+-   Assumptions, ambiguities, and missing requirements.
+
+Use realistic workflow scenarios to expose contradictions and missing
+relationships.
+
+Do not invent decisions merely to make specifications appear complete.
+Record unresolved questions explicitly.
+
+This review must also happen continuously when substantial changes are
+introduced.
+
+------------------------------------------------------------------------
+
+## 5. Test-Driven Development
+
+### 5.1 New Features
+
+Follow the Red-Green-Refactor cycle wherever practical.
+
+**RED**
+
+-   Derive tests from approved requirements and acceptance criteria.
+-   Write tests before implementation.
+-   Run them and confirm they fail for the expected reason.
+
+**GREEN**
+
+-   Implement the minimum code necessary to pass the tests.
+-   Avoid unrelated modifications.
+
+**REFACTOR**
+
+-   Improve code structure where justified.
+-   Remove unnecessary duplication.
+-   Preserve existing behaviour.
+-   Run relevant tests again.
+
+Tests should primarily verify observable behaviour and requirements
+rather than unnecessarily prescribing internal implementation details.
+
+### 5.2 Bug Fixes and Patches
+
+For bug fixes:
+
+1.  Reproduce the issue.
+2.  Write a regression test where feasible.
+3.  Confirm that the test fails for the expected reason.
+4.  Implement the minimum correction.
+5.  Run the regression test.
+6.  Run relevant existing tests.
+
+When requirements change, update affected tests to reflect the approved
+behaviour.
+
+Never change a test merely to make an incorrect implementation pass.
+
+### 5.3 Testing Standards
+
+Testing should cover meaningful:
+
+-   Expected behaviour.
+-   Boundary conditions.
+-   Failure scenarios.
+-   Business invariants.
+-   Data integrity.
+-   Authorization and security boundaries where applicable.
+-   Regression risks.
+
+TDD is the default, but reasonable exceptions are permitted for
+exploratory work, infrastructure configuration, and activities where
+strict Red-Green-Refactor is impractical. Appropriate validation remains
+mandatory.
+
+------------------------------------------------------------------------
+
+## 6. Minimal Implementation
+
+The implementation must remain proportional to the approved
+requirements.
+
+Agents must not:
+
+-   Introduce unnecessary abstractions.
+-   Create generic frameworks for isolated use cases.
+-   Add speculative extensibility.
+-   Refactor unrelated modules without justification.
+-   Introduce unnecessary architectural layers.
+-   Add features that are not part of the approved scope.
+
+When an implementation can be achieved through a straightforward
+solution, prefer that solution.
+
+If additional complexity appears necessary, explain the reason before
+introducing it.
+
+------------------------------------------------------------------------
+
+## 7. Sequential Development and Git Workflow
+
+Development follows a sequential, single-agent workflow.
+
+Do not initiate parallel feature implementation through multiple agents.
+
+### 7.1 Feature Development
+
+For every substantial feature or change:
+
+1.  Identify the next approved roadmap item.
+2.  Review relevant project documentation.
+3.  Ask the human developer to create a dedicated feature branch.
+4.  Wait for confirmation that the branch is ready.
+5.  Create or update the feature specifications.
+6.  Obtain human approval.
+7.  Write tests first.
+8.  Implement the feature.
+9.  Run validation.
+10. Prepare the implementation for human review.
+
+Do not silently switch branches or begin substantial implementation on
+the main branch.
+
+### 7.2 Human Review and Merge
+
+After implementation:
+
+-   Report what was implemented.
+-   Report tests executed and their results.
+-   Identify unresolved issues.
+-   Identify deviations from the approved plan.
+-   Report documentation changes.
+-   Present the work for human review.
+
+The human developer decides whether the implementation is acceptable and
+authorizes merging into the main branch.
+
+Do not independently declare work accepted or complete.
+
+### 7.3 Main Branch Integration Validation
+
+After every merge, perform a system-level validation on the main branch.
+
+Check:
+
+-   Existing functionality remains operational.
+-   Relevant automated tests pass.
+-   Integration behaviour remains correct.
+-   Architectural invariants remain intact.
+-   Domain relationships remain consistent.
+-   No unintended dependencies or duplicated business logic were
+    introduced.
+-   Project documentation accurately reflects the integrated system.
+
+If validation fails, investigate and resolve the issue before
+considering the integration successful.
+
+Review and update `mission.md`, `tech-stack.md`, and `roadmap.md` when
+relevant. Do not modify documents unnecessarily.
+
+### 7.4 Human-Controlled Remote Push
+
+Pushing changes to the remote repository is exclusively a human task.
+
+Agents must never independently push commits or branches to the remote
+repository.
+
+The human developer performs the final review and decides when to push.
+
+------------------------------------------------------------------------
+
+## 8. Living Documentation and Progress Tracking
+
+Project documentation must evolve alongside the implementation.
+
+### roadmap.md
+
+The roadmap is the single source of truth for overall project progress.
+
+It must track:
+
+-   Development phases.
+-   Features within each phase.
+-   Dependencies.
+-   Feature status.
+-   Completion status.
+
+A feature must not be marked Completed merely because its code has been
+written.
+
+Completion requires successful validation, human review, and integration
+into the main branch.
+
+### Other Project Documents
+
+Update the mission, technical architecture, and engineering constraints
+only when meaningful decisions or requirements change.
+
+Do not introduce unnecessary version counters for individual Markdown
+documents. Git history provides document version history.
+
+Application release versioning is a separate concern.
+
+------------------------------------------------------------------------
+
+## 9. Agent Communication and Reporting
+
+Agents must communicate clearly and honestly.
+
+At the end of each implementation task, report:
+
+-   What was implemented.
+-   Which requirements were addressed.
+-   Which tests were written.
+-   Which tests were executed.
+-   Test results.
+-   Relevant architectural decisions.
+-   Documentation updated.
+-   Known limitations and unresolved issues.
+-   Whether the work is ready for human review.
+
+Never claim that something was tested if it was not executed.
+
+Never claim that a feature is complete merely because implementation is
+finished.
+
+Distinguish clearly between implemented, tested, reviewed, merged, and
+released work.
+
+------------------------------------------------------------------------
+
+## 10. Guiding Principle
+
+SupportDesk is developed through deliberate, incremental engineering.
+
+**Humans define direction and retain authority. Agents execute approved
+work. Specifications preserve context. Tests establish correctness.
+Architecture evolves through validated changes.**
+
+The objective is not to produce the most sophisticated system possible.
+
+The objective is to build the simplest sufficiently reliable system that
+satisfies real requirements, while preserving the ability to improve it
+over time.

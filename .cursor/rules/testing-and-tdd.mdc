@@ -1,0 +1,48 @@
+---
+description: Test-Driven Development, regression testing, and validation expectations for SupportDesk.
+alwaysApply: true
+---
+
+# Testing and TDD
+
+Follow the root `AGENTS.md`. Test-first development is the default for feature work and bug fixes.
+
+## New features: Red-Green-Refactor
+
+1. Derive tests from approved requirements and acceptance criteria.
+2. Write the relevant tests before implementation.
+3. Run the tests and confirm they fail for the expected reason.
+4. Implement the minimum code necessary to make them pass.
+5. Run the tests again and confirm they pass.
+6. Refactor only where it improves clarity or structure without changing required behaviour.
+7. Re-run relevant tests after refactoring.
+
+A test that fails because of a broken test setup, missing dependency, or unrelated environment issue does not establish the expected RED state. Diagnose that separately.
+
+## Bug fixes and patches
+
+1. Reproduce the reported bug.
+2. Add a regression test that captures the incorrect behaviour where feasible.
+3. Confirm the test fails for the expected reason.
+4. Apply the smallest correction.
+5. Confirm the regression test passes.
+6. Run relevant existing tests to check for regressions.
+
+When approved requirements change, update tests to represent the new expected behaviour. Never change or weaken a test merely to make an incorrect implementation pass.
+
+## Test quality
+
+- Prefer tests of observable behaviour and business requirements over tests coupled to private implementation details.
+- Cover meaningful normal paths, boundaries, failure paths, and domain invariants.
+- Include authorization, ownership, and data-isolation cases wherever relevant to the feature.
+- Keep tests focused and deterministic.
+- Do not add tests for speculative behaviour outside the approved scope.
+- Do not remove or skip existing tests to obtain a green suite without explicit human approval and a documented reason.
+
+## Exceptions
+
+Strict Red-Green-Refactor may not be practical for some exploratory work, infrastructure configuration, or visual prototyping. In such cases, explain why and define appropriate validation before proceeding. Do not use this exception to routinely write feature code before its tests.
+
+## Reporting
+
+State exactly which commands or test suites were run and whether they passed, failed, or were not run. Never imply full-suite validation when only targeted tests were executed.

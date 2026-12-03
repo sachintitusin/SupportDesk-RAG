@@ -1,0 +1,56 @@
+---
+description: Core engineering principles, domain-first thinking, and architectural decision guidance for SupportDesk.
+alwaysApply: true
+---
+
+# Engineering Principles
+
+Follow the project's root `AGENTS.md` as the governing engineering constitution. This rule reinforces the principles most relevant to day-to-day implementation and design.
+
+## Before making changes
+
+- Read `AGENTS.md` and the relevant parts of `domain-discovery.md`, `mission.md`, `tech-stack.md`, and `roadmap.md` when they exist.
+- Inspect the existing implementation before proposing or changing architecture.
+- Treat approved specifications and documented architectural decisions as authoritative.
+- If a requirement conflicts with an existing invariant or architectural decision, stop and explain the conflict instead of silently choosing a side.
+
+## Domain-first understanding
+
+- Treat `domain-discovery.md` as the persistent record of discovered domain knowledge.
+- Distinguish agreed decisions, proposals, assumptions, unresolved questions, and superseded decisions. Never present an assumption or proposal as an approved business rule.
+- Understand the relevant actors, workflows, domain concepts, ownership, relationships, business rules, invariants, constraints, lifecycles, and important exceptions before proposing a feature design.
+- Do not prematurely turn every discovered concept into a database table, class, entity, aggregate, or service. Domain modelling should be justified by the discovered requirements.
+- Do not silently invent domain behaviour. Ask the human developer when ambiguity materially affects ownership, permissions, lifecycle, business behaviour, or architectural boundaries.
+- When a new feature reveals a meaningful domain discovery or changes an agreed rule, explain the finding and propose an update to `domain-discovery.md`. Obtain human agreement before treating it as an approved domain decision.
+- Before proposing foundational project documents, ensure the discovery record has undergone the agreed consistency and coherence review and has been approved by the human developer.
+
+## Design and implementation
+
+- Prefer the simplest implementation that satisfies the approved requirements reliably.
+- Do not add speculative features, abstractions, extension points, layers, dependencies, or generalized frameworks without a demonstrated need.
+- Do not implement future roadmap items early.
+- Avoid unrelated refactoring. Keep changes focused on the approved feature or fix.
+- Reuse established project conventions where they remain appropriate.
+- Keep business/domain logic independent of delivery and infrastructure concerns where required by the documented architecture.
+- Respect domain ownership, dependency direction, and consistency boundaries established by the project.
+- Preserve existing behaviour unless an approved requirement explicitly changes it.
+
+## Decisions and uncertainty
+
+- Do not invent product requirements, domain rules, or significant architectural decisions.
+- Ask the human developer when ambiguity materially affects behaviour, data ownership, security, architecture, or scope.
+- Explain meaningful trade-offs and propose the smallest reasonable set of options.
+- Record approved changes to important decisions in the relevant project documentation.
+
+## Reliability and security
+
+- Minimal implementation must not mean weakening correctness, data integrity, authorization, privacy, or essential security.
+- Enforce security-sensitive rules on the server, not merely in the UI.
+- Do not expose secrets, credentials, or sensitive data in code, logs, or responses.
+- Handle failure states that are relevant to the approved requirements; do not add layers of defensive code for purely hypothetical scenarios.
+
+## Completion
+
+- Report what changed, why, tests run and their actual results, documentation updated, and unresolved limitations.
+- Never claim a test passed unless it was actually executed and passed.
+- Do not mark roadmap work complete merely because code was written.

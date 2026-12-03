@@ -1,0 +1,104 @@
+---
+description: Domain discovery, specification creation, review, and implementation workflow for SupportDesk.
+alwaysApply: true
+---
+
+# Spec-Driven Workflow
+
+Follow the root `AGENTS.md`. This rule defines the practical workflow from initial product discovery through feature implementation.
+
+## Initial project workflow
+
+The project must begin with domain discovery before foundational project specifications or application implementation are produced.
+
+### 1. Domain discovery
+
+- Treat `domain-discovery.md` as the persistent working record of domain knowledge.
+- Conduct discovery conversationally and iteratively with the human developer. Ask focused questions rather than generating a complete domain model from assumptions.
+- Explore the problem context, actors, responsibilities, user goals, workflows, domain concepts, terminology, ownership, relationships, business rules, invariants, assumptions, constraints, lifecycles, exceptions, and future considerations.
+- Ask follow-up questions when an answer is ambiguous or has important implications.
+- Challenge potentially inconsistent assumptions respectfully and explain why clarification is needed.
+- After each meaningful discussion, summarize the findings and distinguish:
+  - **Agreed** — explicitly confirmed by the human.
+  - **Proposed** — suggested but not yet accepted.
+  - **Assumption** — temporarily presumed and requiring validation.
+  - **Unresolved** — needs further discussion.
+  - **Superseded** — replaced by a later agreed decision.
+- Update `domain-discovery.md` with agreed findings and clearly labelled open items. Do not silently promote proposals or assumptions to agreed rules.
+- Preserve decision rationale and important implications where useful.
+
+### 2. Domain synthesis and consistency review
+
+After sufficient discovery, conduct a separate review before treating the discovery output as the initial validated domain specification.
+
+Check:
+
+- Contradictions between requirements, rules, and invariants.
+- Completeness of important actors, workflows, and domain concepts within the agreed scope.
+- Consistency of terminology.
+- Correctness and clarity of ownership and relationships.
+- Lifecycle and state-transition coherence.
+- Whether realistic scenarios follow the intended rules.
+- Assumptions, constraints, exceptions, and unresolved questions.
+- Implications for architectural boundaries and future direction.
+
+Use concrete scenarios to test the discovered rules. Explain conflicts and propose resolutions; do not resolve consequential product questions without human agreement.
+
+Update `domain-discovery.md` to reflect agreed refinements. Present remaining unresolved items explicitly. Obtain human approval of the discovery output before moving to foundational project specifications.
+
+### 3. Create foundational project documents
+
+Only after the human approves the discovery output and its consistency review, work with the human to create:
+
+- `mission.md` — product purpose, users, problem, scope, and product principles.
+- `tech-stack.md` — technology choices, architecture, technical constraints, and engineering conventions.
+- `roadmap.md` — development phases, features, dependencies, and progress.
+
+Use the approved `domain-discovery.md` as a primary input. Do not invent domain requirements while drafting these documents.
+
+Check that the foundational documents agree with one another and with the approved discovery record. If a new decision is needed, identify whether it belongs in domain discovery, product scope, or technical architecture and obtain human agreement.
+
+Do not begin application implementation until the human approves the foundational project documents and authorizes implementation to begin.
+
+## Feature and substantial-change workflow
+
+For every substantial feature or change:
+
+1. Read `AGENTS.md` and relevant project documents, including `domain-discovery.md`, `mission.md`, `tech-stack.md`, and `roadmap.md`.
+2. Identify the corresponding approved roadmap item, if one exists.
+3. Inspect the current code and tests to understand existing behaviour and boundaries.
+4. Confirm the human wants to proceed with this item.
+5. Ask the human to create the dedicated feature or change branch. Wait for confirmation; do not switch branches or create one without authorization.
+6. Create or update a dedicated directory under `specs/` containing:
+   - `requirements.md` — problem, scope, functional and business requirements, domain rules/invariants, exclusions, assumptions, and constraints.
+   - `plan.md` — proposed design, affected components, dependencies, implementation steps, and relevant architectural considerations.
+   - `validation.md` — acceptance criteria, test scenarios, edge cases, failure cases, and integration/regression checks.
+7. Check the feature specification against existing requirements, domain decisions, invariants, architecture, and roadmap dependencies.
+8. Present the specifications for human review and obtain explicit approval before implementation.
+9. Implement using the approved specification and test-first workflow.
+10. Validate and prepare the work for human review and merge authorization.
+
+## Specification quality and change control
+
+- Derive requirements from the product mission and approved domain decisions.
+- Make requirements observable and testable where practical.
+- Distinguish requirements from implementation suggestions.
+- State what is explicitly out of scope.
+- Identify assumptions and unresolved questions; do not disguise them as settled facts.
+- If contradictions or consequential ambiguity are found, present them to the human before implementation.
+- If implementation reveals that a specification is incomplete or incorrect, pause the affected work, explain the discovery, and propose the necessary specification change.
+- Do not silently expand scope or alter approved business behaviour.
+- Update specifications when a human-approved change is made.
+
+## After implementation and integration
+
+- Complete the validation described in `validation.md`.
+- Report deviations, unresolved issues, and actual test results.
+- Present the implementation for human review. The human authorizes the merge.
+- After the human merges, perform system-level validation on the main branch.
+- Review whether the merge affects domain decisions, architectural constraints, or project documentation.
+- Update `domain-discovery.md` only when a meaningful domain discovery or agreed domain decision changes.
+- Update `mission.md`, `tech-stack.md`, and `roadmap.md` only when relevant.
+- Keep `roadmap.md` as the single source of truth for overall project progress.
+- Mark a roadmap item complete only after successful validation, human review, and integration into the main branch.
+- Do not push to a remote repository; remote pushes are exclusively a human task.

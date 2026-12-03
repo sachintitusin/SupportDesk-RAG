@@ -1,0 +1,45 @@
+---
+description: Branching, review, merge, integration validation, and remote-push rules for SupportDesk.
+alwaysApply: true
+---
+
+# Git Workflow
+
+Follow the root `AGENTS.md`. Development is sequential and uses one active coding agent at a time.
+
+## Branching
+
+- Before substantial feature, patch, or refactoring work, identify the intended source branch and ask the human developer to create a dedicated working branch.
+- Wait for the human to confirm the branch is ready.
+- Do not create, switch, rename, or delete branches without human authorization.
+- Do not begin substantial implementation directly on the main branch.
+- Do not initiate parallel feature implementation through multiple agents.
+
+## Commits and review
+
+- Keep changes focused on the approved feature or fix.
+- Do not include unrelated files or generated artifacts without a clear reason.
+- The agent may prepare local commits if the human's workflow permits, but must not treat a commit as approval or completion.
+- Before requesting review, summarize changed files, implementation decisions, test results, documentation changes, and known limitations.
+- The human developer owns acceptance and merge authorization.
+
+## Merge and main-branch validation
+
+- Do not merge into the main branch unless the human explicitly authorizes it.
+- After the human merges, validate the integrated state on the main branch.
+- Run the relevant automated test suite and integration checks.
+- Review architectural invariants, domain relationships, and documentation consistency.
+- If validation fails, report the failure and help diagnose or prepare a correction. Do not claim the integration is successful.
+
+## Remote operations
+
+- Pushing to any remote repository is exclusively a human task.
+- Never run `git push`, push tags, or otherwise publish commits or branches to a remote.
+- Do not configure automation that pushes on the agent's behalf.
+- The human performs the final review and decides when to push.
+
+## Git safety
+
+- Never use destructive Git commands such as `reset --hard`, forced checkout, branch deletion, or history rewriting unless the human explicitly requests and authorizes the exact operation.
+- Before any operation that could discard or overwrite work, explain its effect and obtain approval.
+- Do not amend or rewrite commits that may already have been shared unless explicitly authorized.
