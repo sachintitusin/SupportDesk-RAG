@@ -1,0 +1,105 @@
+# SupportDesk — Roadmap
+
+> **Status:** Approved 2026-12-06  
+> **Inputs:** Approved `domain-discovery.md`, approved `mission.md`, approved `tech-stack.md`  
+
+> **Purpose:** Track development phases, features, dependencies, and progress for the initial simple scope.  
+> **Delivery note:** Initial delivery is **backend-only**; frontend is scheduled later and is not required to complete Phases 1–3.
+
+Completion of a roadmap item requires successful validation, human review, and integration into the main branch — not merely that code was written.
+
+## 1. Delivery principles
+
+- Deliver the simplest reliable product that satisfies the approved initial domain.
+- One substantial feature at a time; dedicated branch + specs + TDD before implementation.
+- Do not pull deferred future work (fine-grained ACL, multi-tenancy, manager role) into early phases.
+- Confirm or approve tech-stack decisions before large implementation spend.
+
+## 2. Phase overview
+
+| Phase | Name | Goal | Status |
+|---|---|---|---|
+| 0 | Project foundation | Approved domain, mission, tech stack, and roadmap | Completed |
+| 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | Not started |
+| 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Not started |
+| 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Not started |
+| 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios; frontend polish later | Not started |
+
+Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder.
+
+## 3. Phase 0 — Project foundation
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P0-01 | Domain discovery approved | — | Completed | DEC-010 (2026-12-06) |
+| P0-02 | `mission.md` drafted and approved | P0-01 | Completed | Approved 2026-12-06 |
+| P0-03 | `tech-stack.md` drafted and approved | P0-01 | Completed | Approved 2026-12-06: TS/Express/Prisma/PostgreSQL + Vitest/Supertest; auth/LLM/frontend deferred |
+| P0-04 | `roadmap.md` drafted and approved | P0-02 | Completed | Approved 2026-12-06; backend-first delivery |
+
+**Exit criteria:** Met — domain, mission, tech stack, and roadmap are approved for the initial backend-first scope.
+
+## 4. Phase 1 — Identity and roles
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P1-01 | Choose/confirm auth approach | P0-03 | Not started | Must support two roles |
+| P1-02 | Company Administrator and Support Agent roles | P1-01 | Not started | DEC-005; agents cannot manage documents |
+| P1-03 | Basic authenticated access to the application | P1-02 | Not started | Single-company scope |
+
+**Exit criteria:** A user can authenticate with one of the two roles, and role capability boundaries are enforceable server-side for subsequent phases.
+
+## 5. Phase 2 — Document management and processing
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P2-01 | Administrator document add | P1-02 | Not started | BR-004 |
+| P2-02 | Document processing pipeline | P2-01 | Not started | Extraction/chunking/indexing as required by chosen stack |
+| P2-03 | Availability only after successful processing | P2-02 | Not started | BR-010 / INV-006 |
+| P2-04 | Administrator replace/remove (any admin, any company doc) | P2-01 | Not started | BR-006 |
+| P2-05 | Support agent denied document management | P1-02, P2-01 | Not started | SCN-003 |
+
+**Exit criteria:** Admins can manage documents; agents cannot; only successfully processed documents are eligible for retrieval.
+
+## 6. Phase 3 — Agent answer assistance
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P3-01 | Choose/confirm LLM + retrieval approach | P0-03, P2-03 | Not started | Must uphold grounding rules |
+| P3-02 | Agent question and retrieval over ready company documents | P2-03, P3-01 | Not started | BR-005; company-wide access |
+| P3-03 | Generated answer grounded only in company documents | P3-02 | Not started | BR-007 / INV-004 |
+| P3-04 | Always cite supporting sources with answers | P3-03 | Not started | BR-009 / INV-005 |
+| P3-05 | Insufficient-evidence behaviour | P3-03 | Not started | BR-008; clear cannot-answer; optional partial sources; no fabrication |
+
+**Exit criteria:** SCN-002, SCN-005, SCN-006, and SCN-007 pass at the product behaviour level defined in specs.
+
+## 7. Phase 4 — Hardening and review
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P4-01 | End-to-end validation of agreed domain scenarios | P3-05 | Not started | SCN-002–SCN-007 |
+| P4-02 | API contract / developer usability polish for admin + agent flows | P3-05 | Not started | Backend-first; UI polish deferred with frontend |
+| P4-03 | Documentation sync after implementation learnings | P4-01 | Not started | Update discovery/mission/tech/roadmap only when warranted |
+
+**Exit criteria:** Simple initial app is reviewable as a coherent whole against the approved mission.
+
+## 8. Explicitly later (not scheduled for initial delivery)
+
+| ID | Item | Why deferred |
+|---|---|---|
+| LATER-01 | Multi-tenant company isolation | FUT-001 |
+| LATER-02 | Fine-grained access / agent-owned documents | FUT-002 |
+| LATER-03 | Manager/team lead role | Deferred in discovery |
+| LATER-04 | Membership/departure lifecycle | Q-005 deferred |
+| LATER-05 | Answer feedback and query history | Deferred for simple scope |
+
+## 9. Progress summary
+
+- **Completed:** Phase 0 foundation — domain (P0-01), mission (P0-02), tech stack (P0-03), roadmap (P0-04).
+- **Not started:** Phases 1–4 implementation work (next: Phase 1 identity/roles, starting with auth choice in specs).
+
+## 10. Relationship to other documents
+
+- `mission.md` defines what “done” means for the product.
+- `tech-stack.md` constrains how phases are implemented.
+- `domain-discovery.md` supplies the rules each phase must preserve.
+- Each substantial roadmap item still needs feature specs under `specs/` before implementation.

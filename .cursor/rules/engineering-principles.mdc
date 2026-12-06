@@ -9,14 +9,14 @@ Follow the project's root `AGENTS.md` as the governing engineering constitution.
 
 ## Before making changes
 
-- Read `AGENTS.md` and the relevant parts of `domain-discovery.md`, `mission.md`, `tech-stack.md`, and `roadmap.md` when they exist.
+- Read `AGENTS.md`, `project-brief.md`, and the relevant parts of `domain-discovery.md`, `mission.md`, `tech-stack.md`, and `roadmap.md` when they exist. When conducting discovery, read and follow `methodology/domain-discovery.md`.
 - Inspect the existing implementation before proposing or changing architecture.
 - Treat approved specifications and documented architectural decisions as authoritative.
 - If a requirement conflicts with an existing invariant or architectural decision, stop and explain the conflict instead of silently choosing a side.
 
 ## Domain-first understanding
 
-- Treat `domain-discovery.md` as the persistent record of discovered domain knowledge.
+- Treat `project-brief.md` as initial product context, not as proof that every statement is an agreed domain rule.\n- Treat `domain-discovery.md` as the persistent, project-specific record of discovered domain knowledge and progress.\n- Follow `methodology/domain-discovery.md` for the reusable discovery process; do not duplicate its procedure in the project record.
 - Distinguish agreed decisions, proposals, assumptions, unresolved questions, and superseded decisions. Never present an assumption or proposal as an approved business rule.
 - Understand the relevant actors, workflows, domain concepts, ownership, relationships, business rules, invariants, constraints, lifecycles, and important exceptions before proposing a feature design.
 - Do not prematurely turn every discovered concept into a database table, class, entity, aggregate, or service. Domain modelling should be justified by the discovered requirements.

@@ -1,0 +1,76 @@
+# SupportDesk — Tech Stack
+
+> **Status:** Approved 2026-12-06  
+> **Inputs:** Approved domain understanding, approved `mission.md` / `roadmap.md`, human confirmation of backend baseline and test runner  
+> **Purpose:** Record technology choices, architecture direction, and technical constraints for the initial **backend-first** scope.
+
+## 1. Current repository context
+
+This repository currently centres on specification-driven project documentation. A `backend/` directory exists but does not yet contain application source in the working tree inspected when this document was first drafted.
+
+Prior SupportDesk context used TypeScript, Express, Prisma, and PostgreSQL (PostgreSQL in Docker for development), including document upload, persistence, processing, text extraction, and chunking. That baseline is now the approved backend stack.
+
+## 2. Approved technology choices (initial)
+
+| Area | Choice | Status | Decide when | Notes |
+|---|---|---|---|---|
+| Language | TypeScript | **Approved** | Done | Backend language |
+| Backend runtime / API | Node.js + Express | **Approved** | Done | HTTP API for the backend-first product |
+| Persistence | PostgreSQL | **Approved** | Done | Docker for local development |
+| Data access | Prisma | **Approved** | Done | ORM / migrations; document and chunk concepts expected |
+| Testing | Vitest + Supertest | **Approved** | Done | Vitest for unit/integration tests; Supertest for HTTP API tests; supports TDD |
+| Auth / identity | Undecided | Deferred to feature | **Phase 1** (`P1-01`) | Must support Administrator and Support Agent roles |
+| LLM / embeddings / retrieval | Undecided | Deferred to feature | **Phase 3** (`P3-01`) | Must uphold grounding, citations, insufficient-evidence rules |
+| Frontend | Deferred | Deferred | **Later** | Initial delivery is backend-only |
+
+### Test runner rationale
+
+**Vitest** is the default test runner: fast, TypeScript-native, and a good fit for Red-Green-Refactor. **Supertest** is included for Express route/API behaviour tests without requiring a frontend.
+
+## 3. Architecture direction (initial)
+
+High-level direction only — not a detailed design:
+
+- **Single-company deployment** initially, while avoiding needless barriers to later multi-tenant isolation (CON-002 / FUT-001).
+- **Separate concerns** where practical: document management/processing, retrieval, and answer generation should not bury authorization and grounding rules in a future UI alone.
+- **Server-side enforcement** of role capabilities and document readiness (agents cannot manage documents; only successfully processed documents are searchable).
+- **Grounding and citation** are product rules (BR-007–BR-009 / INV-004–INV-005), not optional presentation details.
+- Prefer the **simplest structure** that reliably delivers the approved initial workflows; do not introduce speculative multi-tenant or fine-grained-ACL frameworks early.
+- **Backend-first:** expose behaviour via API; frontend is out of the current delivery scope.
+
+## 4. Technical constraints
+
+| ID | Constraint | Status |
+|---|---|---|
+| TECH-001 | Implement only what the approved mission/roadmap/specs require. | Agreed engineering principle |
+| TECH-002 | Preserve a feasible path to multi-tenant organization isolation without implementing full multi-tenancy now. | Agreed direction |
+| TECH-003 | Do not implement fine-grained document ACL in the initial product. | Agreed (CON-003 / FUT-002) |
+| TECH-004 | Authorization and document-readiness rules must be enforceable on the server/API, not only in a future client UI. | Engineering requirement |
+| TECH-005 | Generated answers must not be allowed to depend on general model knowledge outside retrieved company documents. | Domain rule BR-007 / INV-004 |
+| TECH-006 | Secrets and credentials must not be committed or exposed in logs/responses. | Engineering requirement |
+
+## 5. Engineering conventions
+
+Follow `AGENTS.md` and `.cursor/rules/`:
+
+- Specification-driven development for substantial features (`specs/<feature>/`).
+- Test-first development by default (Red-Green-Refactor) using Vitest/Supertest.
+- Sequential, human-directed git workflow; no agent pushes to remote.
+- Minimal sufficient engineering; no speculative abstractions.
+
+## 6. Deferred technical decisions
+
+| Decision | When |
+|---|---|
+| Auth / session approach | Phase 1 (`P1-01`), during that feature’s specs |
+| LLM + embeddings / retrieval | Phase 3 (`P3-01`), during that feature’s specs |
+| Frontend framework / UI | Later, when frontend work is scheduled |
+
+Architecture direction (§3) and technical constraints (§4) are binding for implementation.
+
+## 7. Relationship to other documents
+
+- `mission.md` defines product purpose and scope.
+- `domain-discovery.md` defines domain rules the stack must uphold.
+- `roadmap.md` sequences work that will exercise and refine deferred choices.
+- Feature `specs/` will record concrete design within this approved stack.

@@ -15,11 +15,19 @@ product requirements or technical architecture.
 
 The following documents are the canonical project references:
 
--   `mission.md` --- Product mission, purpose, scope, and intended
-    users.
--   `tech-stack.md` --- Technology choices, architecture, and technical
-    constraints.
--   `roadmap.md` --- Development phases, features, and overall progress.
+-   `project-brief.md` --- Initial product context, intent, known scope,
+    and known unknowns. It is an input to discovery, not a substitute
+    for approved domain decisions.
+-   `domain-discovery.md` --- Project-specific domain findings, statuses,
+    progress, and unresolved questions.
+-   `methodology/domain-discovery.md` --- Reusable process for conducting
+    and tracking domain discovery.
+-   `mission.md` --- Approved product mission, purpose, scope, and
+    intended users (created after initial domain discovery).
+-   `tech-stack.md` --- Approved technology choices, architecture, and
+    technical constraints.
+-   `roadmap.md` --- Development phases, features, dependencies, and
+    overall progress.
 -   `specs/` --- Feature-specific specifications.
 
 Read the relevant project documentation before beginning work. Do not
@@ -94,6 +102,35 @@ Read the relevant documentation before implementing a feature.
 
 Update documentation when implementation reveals meaningful changes to
 requirements, architecture, technical decisions, or project progress.
+
+------------------------------------------------------------------------
+
+### 2.5 Domain Discovery
+
+When the project has not yet established an approved initial domain
+understanding:
+
+1. Read `project-brief.md`, the existing `domain-discovery.md`, and
+   `methodology/domain-discovery.md`.
+2. Follow the reusable Domain Discovery Protocol. Do not invent a
+   project-specific discovery process or impose irrelevant discovery
+   categories.
+3. Treat `domain-discovery.md` as the persistent record of findings,
+   statuses, discovery-area progress, open questions, and session
+   checkpoints.
+4. Ask one focused primary question at a time. Ask follow-ups only when
+   they resolve a material ambiguity or consequential gap.
+5. Keep agreed findings distinct from proposals, assumptions,
+   unresolved questions, and deferred matters. Silence is not approval.
+6. Maintain a visible stopping point: explain what has been established,
+   what remains, why it matters, and the next recommended step.
+7. Complete domain synthesis and consistency review, then obtain explicit
+   human approval before creating or approving the initial foundation
+   documents.
+
+Do not restart discovery if a valid project-specific discovery record
+already exists. Inspect it, preserve its findings and decision history,
+and resume from its recorded progress.
 
 ------------------------------------------------------------------------
 
