@@ -20,7 +20,7 @@ Completion of a roadmap item requires successful validation, human review, and i
 | Phase | Name | Goal | Status |
 |---|---|---|---|
 | 0 | Project foundation | Approved domain, mission, tech stack, and roadmap | Completed |
-| 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | Not started |
+| 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | In progress |
 | 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Not started |
 | 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Not started |
 | 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios; frontend polish later | Not started |
@@ -33,7 +33,7 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 |---|---|---|---|---|
 | P0-01 | Domain discovery approved | — | Completed | DEC-010 (2026-12-06) |
 | P0-02 | `mission.md` drafted and approved | P0-01 | Completed | Approved 2026-12-06 |
-| P0-03 | `tech-stack.md` drafted and approved | P0-01 | Completed | Approved 2026-12-06: TS/Express/Prisma/PostgreSQL + Vitest/Supertest; auth/LLM/frontend deferred |
+| P0-03 | `tech-stack.md` drafted and approved | P0-01 | Completed | Approved 2026-12-06: TS/Express/Prisma/PostgreSQL; tests via node:test + Supertest (Vitest adjusted); auth/LLM/frontend deferred as needed |
 | P0-04 | `roadmap.md` drafted and approved | P0-02 | Completed | Approved 2026-12-06; backend-first delivery |
 
 **Exit criteria:** Met — domain, mission, tech stack, and roadmap are approved for the initial backend-first scope.
@@ -42,9 +42,9 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
-| P1-01 | Choose/confirm auth approach | P0-03 | Not started | Must support two roles |
-| P1-02 | Company Administrator and Support Agent roles | P1-01 | Not started | DEC-005; agents cannot manage documents |
-| P1-03 | Basic authenticated access to the application | P1-02 | Not started | Single-company scope |
+| P1-01 | Choose/confirm auth approach | P0-03 | Completed | Email/password + JWT; seed admin; admin add/remove agents (hard delete) — specs approved 2026-12-06 |
+| P1-02 | Company Administrator and Support Agent roles | P1-01 | Implemented (pending review) | Admin add/remove agents; roles enforced on API |
+| P1-03 | Basic authenticated access to the application | P1-02 | Implemented (pending review) | Login + JWT + `/auth/me`; tests passing |
 
 **Exit criteria:** A user can authenticate with one of the two roles, and role capability boundaries are enforceable server-side for subsequent phases.
 
@@ -89,13 +89,14 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 | LATER-01 | Multi-tenant company isolation | FUT-001 |
 | LATER-02 | Fine-grained access / agent-owned documents | FUT-002 |
 | LATER-03 | Manager/team lead role | Deferred in discovery |
-| LATER-04 | Membership/departure lifecycle | Q-005 deferred |
+| LATER-04 | Full membership/departure lifecycle (invite flows, suspension, auto-departure) | Q-005 partly narrowed: admin add/remove agents is in Phase 1; richer lifecycle still later |
 | LATER-05 | Answer feedback and query history | Deferred for simple scope |
 
 ## 9. Progress summary
 
 - **Completed:** Phase 0 foundation — domain (P0-01), mission (P0-02), tech stack (P0-03), roadmap (P0-04).
-- **Not started:** Phases 1–4 implementation work (next: Phase 1 identity/roles, starting with auth choice in specs).
+- **In progress:** Phase 1 — `specs/auth-and-roles/` approved; implementing on `feature/auth`.
+- **Not started:** Phases 2–4.
 
 ## 10. Relationship to other documents
 
