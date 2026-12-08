@@ -18,8 +18,8 @@ Prior SupportDesk context used TypeScript, Express, Prisma, and PostgreSQL (Post
 | Backend runtime / API | Node.js + Express | **Approved** | Done | HTTP API for the backend-first product |
 | Persistence | PostgreSQL | **Approved** | Done | Docker for local development |
 | Data access | Prisma | **Approved** | Done | ORM / migrations; document and chunk concepts expected |
-| Testing | Vitest + Supertest | **Approved** | Done | Vitest for unit/integration tests; Supertest for HTTP API tests; supports TDD |
-| Auth / identity | Undecided | Deferred to feature | **Phase 1** (`P1-01`) | Must support Administrator and Support Agent roles |
+| Testing | Node.js test runner (`node:test`) + tsx + Supertest | **Approved** (adjusted) | Done | Originally Vitest; switched because Windows Application Control blocked Rollup’s native binary on this machine. Supertest remains for HTTP API tests. |
+| Auth / identity | Email/password + JWT Bearer; admin provisions agents | **Approved** (Phase 1) | Done for initial scope | Seed/bootstrap admin; no agent self sign-up; admin add/remove agents (hard delete) |
 | LLM / embeddings / retrieval | Undecided | Deferred to feature | **Phase 3** (`P3-01`) | Must uphold grounding, citations, insufficient-evidence rules |
 | Frontend | Deferred | Deferred | **Later** | Initial delivery is backend-only |
 
@@ -62,9 +62,10 @@ Follow `AGENTS.md` and `.cursor/rules/`:
 
 | Decision | When |
 |---|---|
-| Auth / session approach | Phase 1 (`P1-01`), during that feature’s specs |
 | LLM + embeddings / retrieval | Phase 3 (`P3-01`), during that feature’s specs |
 | Frontend framework / UI | Later, when frontend work is scheduled |
+
+Auth for the initial scope is approved: email/password, JWT Bearer tokens, administrator bootstrap/seed, administrator add/remove of Support Agents.
 
 Architecture direction (§3) and technical constraints (§4) are binding for implementation.
 

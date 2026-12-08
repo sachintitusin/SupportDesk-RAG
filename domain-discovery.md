@@ -307,9 +307,13 @@ Deferred / light: detailed retry UX, archival versus hard delete, and version-re
 
 ### 12.2 User and membership lifecycle
 
-**Status:** Deferred for the initial simple app.
+**Status:** Partially established for initial scope; detailed lifecycle still deferred.
 
-Detailed invitation, suspension, departure, and post-departure access rules are intentionally out of current discovery depth. Revisit when account administration or organizational lifecycle becomes in scope (see Q-005).
+Agreed for initial product direction (Phase 1 specs, 2026-12-06):
+- There is no separate Support Agent sign-up.
+- Company Administrators can add and remove Support Agents.
+
+Still deferred: invitation/accept flows, suspension states, automatic employee-departure rules, and broader membership edge cases (see Q-005). How the first administrator is bootstrapped remains an implementation/ops concern (seed/bootstrap), not a full membership product.
 
 ### 12.3 Exceptions and failure scenarios
 
@@ -381,7 +385,7 @@ Priorities indicate importance to the initial domain understanding, not an oblig
 | Q-003 | Who can grant and revoke document access? | Determines permission-management responsibilities | High | Deferred for initial scope — no per-document grant/revoke; administrators control availability by adding, replacing, or removing documents |
 | Q-004 | Are there administrators or managers with broader access? | Affects roles and access rules | High | Answered for initial scope — Company Administrator and Support Agent only; no separate manager/team lead (DEC-005) |
 | Q-007 | For the initial product, are Company Administrator and Support Agent the only roles needed? | Closes the initial actor model | High | Answered — yes; manager/team lead deferred |
-| Q-005 | What happens to documents and shares when an employee leaves the company? | Affects ownership and membership lifecycle | High | Deferred — not needed for the simple initial app; revisit when membership/account lifecycle becomes in scope |
+| Q-005 | What happens to documents and shares when an employee leaves the company? | Affects ownership and membership lifecycle | High | Deferred for automatic/org departure rules — admin can remove Support Agents (no agent sign-up); document ownership remains admin-managed company knowledge |
 | Q-006 | If multiple administrators exist, can any of them replace or remove any company document? | Determines control among administrators | High | Answered — yes; any administrator may replace or remove any company document (BR-006) |
 | Q-008 | Must generated answers be based only on company documents, or may they also use general AI knowledge? | Defines grounding and trustworthiness of answers | High | Answered — company documents only (DEC-006 / BR-007) |
 | Q-009 | What should happen when company documents do not contain enough information to answer? | Defines insufficient-evidence behaviour under company-only grounding | High | Answered — clear cannot-answer message, optional partial sources, no fabricated answer (DEC-007 / BR-008) |
@@ -500,7 +504,7 @@ After the initial domain understanding has passed synthesis and consistency revi
 - `tech-stack.md` — approved technology choices, architecture, and technical constraints.
 - `roadmap.md` — development phases, features, dependencies, and progress.
 
-**Handoff status (2026-12-06):** `mission.md`, `tech-stack.md`, and `roadmap.md` are approved. Backend baseline: TypeScript, Express, Prisma, PostgreSQL, Vitest + Supertest. Deferred to feature time: auth (Phase 1), LLM/retrieval (Phase 3), frontend (later). `project-brief.md` was aligned with the approved domain (REV-001 addressed).
+**Handoff status (2026-12-06):** Foundation docs approved. Backend baseline: TypeScript, Express, Prisma, PostgreSQL; tests via `node:test` + Supertest (Vitest adjusted due to Windows Application Control). Auth approach approved and implemented on `feature/auth` (pending human review). Deferred: LLM/retrieval (Phase 3), frontend (later).
 
 Cross-check those documents against this record. If drafting them exposes a missing or contradictory domain decision, return to discovery and update this record with human agreement.
 

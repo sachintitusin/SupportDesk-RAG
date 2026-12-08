@@ -57,7 +57,8 @@ These are future directions, not requirements for the initial simple scope. Init
 - Answers must be reviewable alongside supporting sources.
 - Initial access is company-wide for successfully processed admin-managed documents; fine-grained sharing is out of initial scope.
 - The initial product scope is one company.
-- Manager role, membership/departure lifecycle detail, answer feedback/history, and detailed processing-retry UX are deferred.
+- Manager role, full membership/departure lifecycle detail (beyond admin add/remove of agents), answer feedback/history, and detailed processing-retry UX are deferred.
+- Support Agents do not self sign-up; administrators add and remove agents.
 
 ## 7. Existing implementation context
 
