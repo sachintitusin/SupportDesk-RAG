@@ -48,6 +48,7 @@ High-level direction only — not a detailed design:
 | TECH-004 | Authorization and document-readiness rules must be enforceable on the server/API, not only in a future client UI. | Engineering requirement |
 | TECH-005 | Generated answers must not be allowed to depend on general model knowledge outside retrieved company documents. | Domain rule BR-007 / INV-004 |
 | TECH-006 | Secrets and credentials must not be committed or exposed in logs/responses. | Engineering requirement |
+| TECH-007 | Agents must not run Prisma migrate / db push / schema-mutating `db execute` (or equivalent) without explicit human approval; the human applies migrations. | Engineering requirement |
 
 ## 5. Engineering conventions
 
@@ -56,6 +57,7 @@ Follow `AGENTS.md` and `.cursor/rules/`:
 - Specification-driven development for substantial features (`specs/<feature>/`).
 - Test-first development by default (Red-Green-Refactor) using Vitest/Supertest.
 - Sequential, human-directed git workflow; no agent pushes to remote.
+- Agents may author schema/migration files but must not apply them without explicit human approval (TECH-007; `.cursor/rules/database-operations.mdc`).
 - Minimal sufficient engineering; no speculative abstractions.
 
 ## 6. Deferred technical decisions

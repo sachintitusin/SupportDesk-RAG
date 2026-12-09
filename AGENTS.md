@@ -51,6 +51,8 @@ Humans retain authority over:
 -   Code review and acceptance.
 -   Merge approval.
 -   Pushing changes to the remote repository.
+-   Applying database migrations and other schema-changing database
+    operations.
 
 Agents must seek clarification when requirements are ambiguous or when a
 decision materially affects the architecture or product behaviour.
@@ -376,6 +378,22 @@ Agents must never independently push commits or branches to the remote
 repository.
 
 The human developer performs the final review and decides when to push.
+
+### 7.5 Database Migrations and Schema Changes
+
+Agents may author or update Prisma schema and migration files when
+implementing approved feature work.
+
+Agents must not apply migrations or otherwise mutate the database schema
+(for example `prisma migrate …`, `prisma db push`, or schema-mutating
+`prisma db execute` / equivalent SQL) unless the human developer
+explicitly authorizes that exact action in the current session.
+
+The agent should propose the exact command(s) for the human to run and
+wait. `prisma generate` (client generation only) remains allowed.
+
+See `.cursor/rules/database-operations.mdc` and `tech-stack.md`
+(TECH-007).
 
 ------------------------------------------------------------------------
 

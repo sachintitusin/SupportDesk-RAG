@@ -1,0 +1,38 @@
+---
+description: Database migration and schema-change permission rules for SupportDesk agents.
+alwaysApply: true
+---
+
+# Database Operations
+
+Follow the root `AGENTS.md` and `tech-stack.md` (TECH-007).
+
+## Hard rule
+
+Agents must **not** apply database migrations or run other schema-mutating database commands unless the human developer explicitly authorizes that exact action in the current conversation.
+
+Writing or editing Prisma schema and migration **files** as part of approved feature work is allowed. **Applying** those changes to a database is not.
+
+## Disallowed without explicit human approval
+
+- `prisma migrate dev`
+- `prisma migrate deploy`
+- `prisma migrate reset`
+- `prisma migrate resolve`
+- `prisma db push`
+- `prisma db execute` when used to change schema or drop/alter data structures
+- Equivalent raw SQL that creates, alters, or drops tables, types, or migration history
+
+## Allowed without special approval
+
+- Editing `prisma/schema.prisma` and adding files under `prisma/migrations/` when implementing approved work
+- `prisma generate` (client generation only)
+- Read-only inspection of schema and migration files
+- Proposing the exact command(s) for the human to run, then waiting for approval
+
+## Required agent behaviour
+
+1. Prepare schema and migration files when the approved feature requires them.
+2. Tell the human which exact command(s) to run (for example `npx prisma migrate dev --name …`).
+3. Wait for explicit approval before running any disallowed command.
+4. Do not “helpfully” apply migrations, reset the database, or mutate schema to unblock tests without that approval.

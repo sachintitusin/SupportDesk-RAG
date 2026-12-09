@@ -9,6 +9,8 @@ Backend-first API for SupportDesk (Phase 1: auth and roles).
 
 ## Setup
 
+You (the human) run database migrations. Agents must request explicit permission before applying migrations (`prisma migrate …`, `db push`, schema-mutating `db execute`, etc.). See `AGENTS.md` §7.5 and TECH-007.
+
 ```powershell
 docker compose up -d
 copy .env.example .env
