@@ -10,6 +10,8 @@ export const ADMIN_EMAIL = "admin@example.com";
 export const ADMIN_PASSWORD = "AdminPassword123!";
 
 export async function resetDatabase(): Promise<void> {
+  await prisma.documentChunk.deleteMany();
+  await prisma.document.deleteMany();
   await prisma.user.deleteMany();
 }
 
