@@ -20,7 +20,7 @@ Completion of a roadmap item requires successful validation, human review, and i
 | Phase | Name | Goal | Status |
 |---|---|---|---|
 | 0 | Project foundation | Approved domain, mission, tech stack, and roadmap | Completed |
-| 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | In progress |
+| 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | Completed |
 | 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Not started |
 | 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Not started |
 | 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios; frontend polish later | Not started |
@@ -43,10 +43,10 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
 | P1-01 | Choose/confirm auth approach | P0-03 | Completed | Email/password + JWT; seed admin; admin add/remove agents (hard delete) — specs approved 2026-12-06 |
-| P1-02 | Company Administrator and Support Agent roles | P1-01 | Implemented (pending review) | Admin add/remove agents; roles enforced on API |
-| P1-03 | Basic authenticated access to the application | P1-02 | Implemented (pending review) | Login + JWT + `/auth/me`; tests passing |
+| P1-02 | Company Administrator and Support Agent roles | P1-01 | Completed | Admin add/remove agents; roles enforced on API; human-tested endpoints; merged to `master` |
+| P1-03 | Basic authenticated access to the application | P1-02 | Completed | Login + JWT + `/auth/me`; tests passing; human-tested endpoints; merged to `master` |
 
-**Exit criteria:** A user can authenticate with one of the two roles, and role capability boundaries are enforceable server-side for subsequent phases.
+**Exit criteria:** Met — users authenticate with Administrator or Support Agent roles; role capability boundaries are enforceable server-side for subsequent phases.
 
 ## 5. Phase 2 — Document management and processing
 
@@ -94,8 +94,8 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 ## 9. Progress summary
 
-- **Completed:** Phase 0 foundation — domain (P0-01), mission (P0-02), tech stack (P0-03), roadmap (P0-04).
-- **In progress:** Phase 1 — `specs/auth-and-roles/` approved; implementing on `feature/auth`.
+- **Completed:** Phase 0 foundation (P0-01–P0-04); Phase 1 identity and roles (P1-01–P1-03) — validated, human-reviewed/tested, merged to `master`.
+- **Next:** Phase 2 — document management and processing (`P2-01` onward); create feature branch + specs before implementation.
 - **Not started:** Phases 2–4.
 
 ## 10. Relationship to other documents
