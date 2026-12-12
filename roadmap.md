@@ -21,7 +21,7 @@ Completion of a roadmap item requires successful validation, human review, and i
 |---|---|---|---|
 | 0 | Project foundation | Approved domain, mission, tech stack, and roadmap | Completed |
 | 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | Completed |
-| 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Not started |
+| 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Completed |
 | 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Not started |
 | 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios; frontend polish later | Not started |
 
@@ -52,13 +52,13 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
-| P2-01 | Administrator document add | P1-02 | Not started | BR-004 |
-| P2-02 | Document processing pipeline | P2-01 | Not started | Extraction/chunking/indexing as required by chosen stack |
-| P2-03 | Availability only after successful processing | P2-02 | Not started | BR-010 / INV-006 |
-| P2-04 | Administrator replace/remove (any admin, any company doc) | P2-01 | Not started | BR-006 |
-| P2-05 | Support agent denied document management | P1-02, P2-01 | Not started | SCN-003 |
+| P2-01 | Administrator document add | P1-02 | Completed | Admin upload API; human-tested; merged to `master` |
+| P2-02 | Document processing pipeline | P2-01 | Completed | Extract text + fixed-size chunks; embeddings deferred to Phase 3 |
+| P2-03 | Availability only after successful processing | P2-02 | Completed | `READY` / `FAILED` / `PROCESSING`; only `READY` retrieval-eligible |
+| P2-04 | Administrator replace/remove (any admin, any company doc) | P2-01 | Completed | Hard replace/delete; any admin; human-tested |
+| P2-05 | Support agent denied document management | P1-02, P2-01 | Completed | Document APIs administrator-only; agent 403; human-tested |
 
-**Exit criteria:** Admins can manage documents; agents cannot; only successfully processed documents are eligible for retrieval.
+**Exit criteria:** Met — admins can manage documents; agents cannot; only successfully processed documents are eligible for retrieval.
 
 ## 6. Phase 3 — Agent answer assistance
 
@@ -94,9 +94,9 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 ## 9. Progress summary
 
-- **Completed:** Phase 0 foundation (P0-01–P0-04); Phase 1 identity and roles (P1-01–P1-03) — validated, human-reviewed/tested, merged to `master`.
-- **Next:** Phase 2 — document management and processing (`P2-01` onward); create feature branch + specs before implementation.
-- **Not started:** Phases 2–4.
+- **Completed:** Phase 0 foundation (P0-01–P0-04); Phase 1 identity and roles (P1-01–P1-03); Phase 2 document management and processing (P2-01–P2-05) — validated, human-reviewed/tested, merged to `master`.
+- **Next:** Phase 3 — agent answer assistance (`P3-01` onward); create feature branch + specs before implementation.
+- **Not started:** Phases 3–4.
 
 ## 10. Relationship to other documents
 

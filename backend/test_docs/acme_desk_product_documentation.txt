@@ -1,0 +1,239 @@
+Acme Technologies
+
+Acme Desk — Product Documentation
+
+Document ID: PROD-001
+
+Version: 1.0
+
+Last updated: 11 December 2026
+
+1. Product overview
+
+Acme Desk is a cloud-based customer support platform from Acme
+Technologies. It helps support teams receive, organize, assign, and
+resolve customer requests from a shared workspace.
+
+Acme Desk is intended for customer support agents, team leads, and
+support administrators. It is accessed through a web browser. An
+internet connection is required.
+
+2. Core features
+
+2.1 Ticket management
+
+A ticket is a record of a customer request or issue. A ticket can
+contain: - A unique ticket ID. - The customer’s name and contact
+email. - A subject and description. - A priority. - A status. - An
+assigned support agent. - A conversation history. - Creation and
+last-updated timestamps.
+
+Agents can create tickets, reply to customers, add internal notes,
+change priority, and update ticket status.
+
+2.2 Ticket statuses
+
+Acme Desk provides the following standard ticket statuses:
+
+-   New: The ticket has been created and has not yet been taken into
+    active work.
+-   Open: The support team is actively working on the ticket.
+-   Pending: The team is waiting for information or an action from the
+    customer or another party.
+-   Resolved: The reported issue has been addressed.
+-   Closed: The ticket has been completed and closed. A closed ticket is
+    read-only for standard agents.
+
+A resolved ticket may be reopened if the customer reports that the issue
+is not fixed. Standard agents can reopen a resolved ticket. Reopening a
+closed ticket requires a team lead or administrator.
+
+2.3 Ticket priorities
+
+Each ticket has one of four priorities:
+
+-   Low: A general question or request with no significant service
+    impact.
+-   Normal: A routine issue affecting an individual customer.
+-   High: An issue that prevents a customer from using an important
+    product feature.
+-   Urgent: A widespread outage, suspected security incident, or issue
+    causing a critical business impact.
+
+Agents should not mark a ticket Urgent solely because a customer
+requests faster handling. They should assess the actual impact and
+follow the escalation procedure.
+
+2.4 Assignment
+
+Tickets can be assigned to an individual support agent. Team leads can
+reassign tickets between agents. Unassigned tickets appear in the team’s
+unassigned queue.
+
+An agent should assign a ticket to themselves before beginning work if
+it is currently unassigned. Agents should not work on the same ticket
+independently without coordinating with the assigned owner.
+
+2.5 Public replies and internal notes
+
+Acme Desk supports two message types:
+
+-   Public reply: Visible to the customer and included in the
+    customer-facing conversation.
+-   Internal note: Visible only to Acme Desk staff. Internal notes are
+    not sent to the customer.
+
+Before submitting a message, agents must verify that the correct message
+type is selected. Sensitive internal information must never be entered
+in a public reply.
+
+3. User roles and permissions
+
+Support agent
+
+A support agent can: - View tickets available to their team. - Create
+tickets. - Reply to customers. - Add internal notes. - Update ticket
+status and priority. - Assign an unassigned ticket to themselves. - View
+their own assigned-ticket workload.
+
+A standard support agent cannot manage user accounts, change
+organization-wide settings, or reopen a closed ticket.
+
+Team lead
+
+A team lead can perform support-agent actions and can also: - Assign or
+reassign tickets to team members. - Reopen closed tickets. - View
+team-level ticket queues. - Review ticket activity for their team. -
+Escalate issues to an administrator.
+
+Administrator
+
+An administrator can: - Manage user accounts and roles. - Configure
+organization settings. - Manage teams. - Configure ticket categories and
+priority options. - Review organization-wide ticket activity.
+
+4. Getting started
+
+1.  Open the Acme Desk sign-in page provided by your organization’s
+    administrator.
+2.  Enter your work email address and password.
+3.  Select Sign in.
+4.  If multi-factor authentication is enabled, complete the additional
+    verification step.
+5.  After successful sign-in, the ticket workspace opens.
+
+Users who cannot sign in should check that they are using their
+organization-issued account. After repeated failed attempts, access may
+be temporarily restricted. Contact the organization’s Acme Desk
+administrator for account assistance.
+
+5. Creating a ticket
+
+1.  Open the Tickets workspace.
+2.  Select New ticket.
+3.  Enter the customer’s name and contact email.
+4.  Add a concise subject.
+5.  Describe the customer’s issue, including relevant error messages and
+    steps already attempted.
+6.  Select the appropriate priority.
+7.  Assign the ticket to an agent, or leave it unassigned for the team
+    queue.
+8.  Select Create ticket.
+
+After creation, Acme Desk displays the ticket ID. Include this ID when
+discussing the request with another support team member.
+
+Do not include passwords, full payment-card numbers, authentication
+codes, or other secrets in a ticket description.
+
+6. Responding to a customer
+
+1.  Open the ticket.
+2.  Review the original request and the full conversation history.
+3.  Check the ticket status and assigned agent.
+4.  Enter the response in the reply editor.
+5.  Confirm that Public reply is selected if the message is intended for
+    the customer.
+6.  Select Send.
+
+Use clear, professional language. Explain the next action and any
+information required from the customer. Do not promise a resolution time
+unless it is supported by the applicable service policy.
+
+7. Searching and filtering tickets
+
+The ticket workspace supports searching by ticket ID, customer email,
+and subject text.
+
+Agents can filter tickets by: - Status. - Priority. - Assigned agent. -
+Creation date.
+
+If a ticket does not appear, clear the active filters and search using
+the exact ticket ID or customer email address.
+
+8. Notifications
+
+Acme Desk can notify users when: - A ticket is assigned to them. - A
+customer replies to a ticket they follow or own. - A ticket is
+reassigned. - A ticket is marked Urgent.
+
+Notification delivery depends on the organization’s notification
+settings. Users should check their notification preferences and email
+spam folder if expected email notifications are missing.
+
+9. Security and data handling
+
+-   Use only your own organization-issued account.
+-   Never share your password or multi-factor authentication code.
+-   Do not place passwords, payment-card security codes, or
+    authentication secrets in ticket messages or internal notes.
+-   Share customer information only with staff who need it to handle the
+    request.
+-   Sign out when using a shared or public computer.
+-   Report suspected unauthorized access or exposure of customer data to
+    your team lead and security contact immediately.
+
+10. Common issues
+
+I cannot sign in
+
+Confirm that you are using the correct work email address and that Caps
+Lock is not enabled. If multi-factor authentication is required, check
+that your device can receive the verification prompt. Contact your
+administrator if the issue continues.
+
+I cannot find a ticket
+
+Clear the status, priority, and assigned-agent filters. Search using the
+exact ticket ID or customer email. If the ticket still does not appear,
+ask a team lead to confirm that you have permission to view it.
+
+I cannot send a reply
+
+Check that the message field is not empty and that your account still
+has access to the ticket. Refresh the page and try again. If the problem
+continues, record the ticket ID and the time of the failure, then
+contact your administrator.
+
+A customer says they did not receive a notification
+
+Confirm that the reply was sent successfully and that the customer’s
+email address is correct. Ask the customer to check their spam folder.
+Notification delivery may also be affected by organization-level email
+settings.
+
+I closed a ticket by mistake
+
+Contact a team lead or administrator and provide the ticket ID. Standard
+agents cannot reopen closed tickets.
+
+11. Support and escalation
+
+For help using Acme Desk, contact your organization’s Acme Desk
+administrator or support team lead. For suspected security incidents,
+follow your organization’s security incident reporting procedure
+immediately.
+
+This document describes the standard Acme Desk configuration. An
+organization’s administrator may enable, disable, or customize features
+and permissions.
