@@ -1,6 +1,6 @@
 # SupportDesk Backend
 
-Backend-first API for SupportDesk (auth, roles, documents, and grounded answers).
+Backend-first API for SupportDesk: auth/roles, document management with embeddings, and grounded agent answers.
 
 ## Stack
 
@@ -10,26 +10,41 @@ Backend-first API for SupportDesk (auth, roles, documents, and grounded answers)
 
 ## Setup
 
-You (the human) run database migrations. Agents must request explicit permission before applying migrations (`prisma migrate …`, `db push`, schema-mutating `db execute`, etc.). See `AGENTS.md` §7.5 and TECH-007.
+You (the human) run database migrations. Agents must request explicit permission before applying migrations. See `AGENTS.md` §7.5 and TECH-007.
 
-Postgres must use a `pgvector`-enabled image (see `docker-compose.yml`). If you previously used plain `postgres:16-alpine`, recreate the container/volume so the `vector` extension can install.
+Postgres must use a `pgvector`-enabled image (see `docker-compose.yml`).
 
 ```powershell
 docker compose up -d
 copy .env.example .env
-# set OPENAI_API_KEY in .env for live ask/upload embedding
+# set OPENAI_API_KEY in .env for live upload/ask
 npm install
 npx prisma migrate dev
 npm run db:seed
 npm run dev
 ```
 
+### Environment
+
+| Variable | Required | Notes |
+|---|---|---|
+| `DATABASE_URL` | yes | Postgres connection string |
+| `JWT_SECRET` | yes | Signing secret for access tokens |
+| `JWT_EXPIRES_IN` | no | Default `1h` |
+| `PORT` | no | Default `3000` |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | no | Seed/bootstrap admin credentials |
+| `OPENAI_API_KEY` | yes for live | Not needed for `npm test` |
+| `OPENAI_EMBEDDING_MODEL` | no | Default `text-embedding-3-small` |
+| `OPENAI_CHAT_MODEL` | no | Default `gpt-4o-mini` |
+| `RETRIEVAL_TOP_K` | no | Default `5` |
+| `RETRIEVAL_MIN_SIMILARITY` | no | Default `0.35` |
+
 ### pgAdmin
 
-`docker compose up -d` also starts pgAdmin at [http://localhost:5050](http://localhost:5050).
+`docker compose up -d` also starts pgAdmin at http://localhost:5050
 
 - Login: `admin@example.com` / `admin`
-- Add a server → Host: `postgres` (Docker service name), Port: `5432`, Database: `supportdesk`, Username/Password: `supportdesk` / `supportdesk`
+- Server host inside Docker: `postgres`, port `5432`, db/user/password: `supportdesk`
 
 ## Tests
 
@@ -37,19 +52,80 @@ npm run dev
 npm test
 ```
 
-Tests inject a fake LLM client; they do not call OpenAI.
+Tests inject a fake LLM client; they do not call OpenAI. Domain scenarios SCN-002–SCN-007 live in `tests/scenarios.test.ts`.
+
+## Error shape
+
+Failed requests return JSON:
+
+```json
+{ "error": "message" }
+```
+
+Common statuses: `400` validation, `401` unauthenticated, `403` forbidden, `404` not found.
 
 ## Main endpoints
 
 | Method | Path | Auth | Notes |
 |---|---|---|---|
+| GET | `/health` | — | Liveness |
 | POST | `/auth/login` | — | Returns JWT |
 | GET | `/auth/me` | Bearer | Current user |
 | POST | `/agents` | Administrator | Create Support Agent |
 | DELETE | `/agents/:id` | Administrator | Hard-delete Support Agent |
-| POST | `/documents` | Administrator | Upload a PDF, `.txt`, or `.md` document (embeds chunks before `READY`) |
-| GET | `/documents` | Administrator | List documents and statuses |
-| GET | `/documents/:id` | Administrator | Document metadata and status |
-| PUT | `/documents/:id` | Administrator | Replace a document file |
-| DELETE | `/documents/:id` | Administrator | Hard-delete a document |
-| POST | `/answers` | Support Agent | Ask a question; returns grounded answer + sources or insufficient evidence |
+| POST | `/documents` | Administrator | Upload PDF/txt/md; embeds before `READY` |
+| GET | `/documents` | Administrator | List documents |
+| GET | `/documents/:id` | Administrator | Document metadata |
+| PUT | `/documents/:id` | Administrator | Replace file |
+| DELETE | `/documents/:id` | Administrator | Hard-delete |
+| POST | `/answers` | Support Agent | Grounded answer + sources, or insufficient evidence |
+
+## Example flows
+
+Replace tokens after login. Do not commit real API keys.
+
+### Admin login and create agent
+
+```powershell
+# login
+curl.exe -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d "{\"email\":\"admin@example.com\",\"password\":\"AdminPassword123!\"}"
+
+# create agent (use admin token)
+curl.exe -X POST http://localhost:3000/agents -H "Authorization: Bearer ADMIN_TOKEN" -H "Content-Type: application/json" -d "{\"email\":\"agent@example.com\",\"password\":\"AgentPassword123!\"}"
+```
+
+### Upload a document
+
+```powershell
+curl.exe -X POST http://localhost:3000/documents -H "Authorization: Bearer ADMIN_TOKEN" -F "file=@test_docs/acme_desk_faq.md"
+```
+
+Successful processing returns `status: "READY"`. Embedding or extract failures return `status: "FAILED"` with `failureReason`.
+
+### Agent ask
+
+```powershell
+curl.exe -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d "{\"email\":\"agent@example.com\",\"password\":\"AgentPassword123!\"}"
+
+curl.exe -X POST http://localhost:3000/answers -H "Authorization: Bearer AGENT_TOKEN" -H "Content-Type: application/json" -d "{\"question\":\"What is Acme Desk and who is it for?\"}"
+```
+
+Success shape:
+
+```json
+{
+  "status": "answered",
+  "answer": "...",
+  "sources": [{ "documentId": "...", "originalFilename": "...", "chunkId": "...", "chunkIndex": 0, "excerpt": "..." }]
+}
+```
+
+Insufficient evidence:
+
+```json
+{
+  "status": "insufficient_evidence",
+  "message": "Cannot answer from available company documents.",
+  "sources": []
+}
+```

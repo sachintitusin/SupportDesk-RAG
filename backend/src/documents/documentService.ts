@@ -80,6 +80,7 @@ export function validateUpload(file: Express.Multer.File | undefined): void {
   }
 }
 
+// Extract -> chunk -> embed. READY only after embeddings succeed.
 async function processDocument(
   documentId: string,
   filename: string,
@@ -118,7 +119,8 @@ async function processDocument(
 
     try {
       await embedAndStoreChunks(storedChunks);
-    } catch {
+    } catch (error) {
+      console.error("Document embedding failed", { documentId, error });
       return prisma.document.update({
         where: { id: documentId },
         data: {
