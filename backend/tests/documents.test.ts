@@ -4,6 +4,8 @@ import { Role } from "@prisma/client";
 import bcrypt from "bcrypt";
 import request from "supertest";
 import { createApp } from "../src/app.js";
+import { setLlmClient } from "../src/llm/llmRegistry.js";
+import { createFakeLlmClient } from "./fakeLlmClient.js";
 import {
   ADMIN_EMAIL,
   ADMIN_PASSWORD,
@@ -11,6 +13,7 @@ import {
   prisma,
   resetDatabase,
   seedAdministrator,
+  useFakeLlm,
 } from "./helpers.js";
 
 const AGENT_EMAIL = "agent@example.com";
@@ -93,6 +96,30 @@ describe("document management", () => {
     });
     assert.ok(chunks.length >= 1);
     assert.equal(response.body.document.status, "READY");
+
+    const embedded = await prisma.$queryRaw<Array<{ embedded: boolean }>>`
+      SELECT (embedding IS NOT NULL) AS embedded
+      FROM "DocumentChunk"
+      WHERE "documentId" = ${response.body.document.id}
+    `;
+    assert.ok(embedded.length >= 1);
+    assert.equal(embedded.every((row) => row.embedded), true);
+  });
+
+  it("marks document FAILED when embedding fails", async () => {
+    setLlmClient(
+      createFakeLlmClient({ embedError: new Error("embedding unavailable") }),
+    );
+    const token = await adminToken();
+    const response = await request(app)
+      .post("/documents")
+      .set("Authorization", `Bearer ${token}`)
+      .attach("file", Buffer.from("Text that cannot be embedded."), "fail-embed.txt");
+
+    assert.equal(response.status, 201);
+    assert.equal(response.body.document.status, "FAILED");
+    assert.equal(response.body.document.retrievalEligible, false);
+    useFakeLlm();
   });
 
   it("uploads a markdown document and marks it READY", async () => {

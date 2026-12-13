@@ -2,6 +2,7 @@ import path from "node:path";
 import { DocumentStatus, type Document } from "@prisma/client";
 import { prisma } from "../prisma.js";
 import { chunkText } from "./chunking.js";
+import { embedAndStoreChunks } from "./embeddings.js";
 import { isRetrievalEligible } from "./eligibility.js";
 import { extensionOf, extractText } from "./extract.js";
 
@@ -108,6 +109,25 @@ async function processDocument(
         content,
       })),
     });
+
+    const storedChunks = await prisma.documentChunk.findMany({
+      where: { documentId },
+      orderBy: { index: "asc" },
+      select: { id: true, content: true },
+    });
+
+    try {
+      await embedAndStoreChunks(storedChunks);
+    } catch {
+      return prisma.document.update({
+        where: { id: documentId },
+        data: {
+          status: DocumentStatus.FAILED,
+          extractedText: extracted,
+          failureReason: "Embedding failed",
+        },
+      });
+    }
 
     return prisma.document.update({
       where: { id: documentId },
