@@ -4,7 +4,7 @@
 > **Inputs:** Approved `domain-discovery.md`, approved `mission.md`, approved `tech-stack.md`  
 
 > **Purpose:** Track development phases, features, dependencies, and progress for the initial simple scope.  
-> **Delivery note:** Initial delivery is **backend-only**; frontend is scheduled later and is not required to complete Phases 1–3.
+> **Delivery note:** Initial delivery is **backend-only**; frontend is scheduled later and is not required to complete Phases 1–4.
 
 Completion of a roadmap item requires successful validation, human review, and integration into the main branch — not merely that code was written.
 
@@ -23,7 +23,7 @@ Completion of a roadmap item requires successful validation, human review, and i
 | 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | Completed |
 | 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Completed |
 | 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Completed |
-| 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios; frontend polish later | Not started |
+| 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios; frontend polish later | Completed |
 
 Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder.
 
@@ -76,11 +76,11 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
-| P4-01 | End-to-end validation of agreed domain scenarios | P3-05 | Not started | SCN-002–SCN-007 |
-| P4-02 | API contract / developer usability polish for admin + agent flows | P3-05 | Not started | Backend-first; UI polish deferred with frontend |
-| P4-03 | Documentation sync after implementation learnings | P4-01 | Not started | Update discovery/mission/tech/roadmap only when warranted |
+| P4-01 | End-to-end validation of agreed domain scenarios | P3-05 | Completed | `tests/scenarios.test.ts` covers SCN-002–SCN-007; merged to `master` |
+| P4-02 | API contract / developer usability polish for admin + agent flows | P3-05 | Completed | README env/examples/error shape; minimal code comments; merged to `master` |
+| P4-03 | Documentation sync after implementation learnings | P4-01 | Completed | tech-stack repo context synced; roadmap updated after merge |
 
-**Exit criteria:** Simple initial app is reviewable as a coherent whole against the approved mission.
+**Exit criteria:** Met — initial backend app is reviewable as a coherent whole against the approved mission; SCN suite + docs polish merged to `master`.
 
 ## 8. Explicitly later (not scheduled for initial delivery)
 
@@ -94,9 +94,9 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 ## 9. Progress summary
 
-- **Completed:** Phase 0 foundation (P0-01–P0-04); Phase 1 identity and roles (P1-01–P1-03); Phase 2 document management and processing (P2-01–P2-05); Phase 3 agent answer assistance (P3-01–P3-05) — validated, human-reviewed/tested, merged to `master` (PR #2).
-- **Next:** Phase 4 — hardening and review (`P4-01` onward).
-- **Not started:** Phase 4.
+- **Completed:** Phase 0–4 initial backend delivery (P0–P4) — validated, human-reviewed/tested, merged to `master` (answers PR #2; hardening merged).
+- **Next:** Frontend (deferred) or later items in §8 when scheduled.
+- **Not started:** Frontend and LATER-01–LATER-05.
 
 ## 10. Relationship to other documents
 
