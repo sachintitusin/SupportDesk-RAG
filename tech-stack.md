@@ -20,7 +20,7 @@ Prior SupportDesk context used TypeScript, Express, Prisma, and PostgreSQL (Post
 | Data access | Prisma | **Approved** | Done | ORM / migrations; document and chunk concepts expected |
 | Testing | Node.js test runner (`node:test`) + tsx + Supertest | **Approved** (adjusted) | Done | Originally Vitest; switched because Windows Application Control blocked Rollup’s native binary on this machine. Supertest remains for HTTP API tests. |
 | Auth / identity | Email/password + JWT Bearer; admin provisions agents | **Approved** (Phase 1) | Done for initial scope | Seed/bootstrap admin; no agent self sign-up; admin add/remove agents (hard delete) |
-| LLM / embeddings / retrieval | Undecided | Deferred to feature | **Phase 3** (`P3-01`) | Must uphold grounding, citations, insufficient-evidence rules |
+| LLM / embeddings / retrieval | OpenAI embeddings (`text-embedding-3-small`) + chat (`gpt-4o-mini`); PostgreSQL `pgvector` | **Approved** (Phase 3) | Done for initial scope | Embed during document processing; agent-only ask; grounding/citations/insufficient-evidence enforced in API |
 | Frontend | Deferred | Deferred | **Later** | Initial delivery is backend-only |
 
 ### Test runner rationale
@@ -64,10 +64,11 @@ Follow `AGENTS.md` and `.cursor/rules/`:
 
 | Decision | When |
 |---|---|
-| LLM + embeddings / retrieval | Phase 3 (`P3-01`), during that feature’s specs |
 | Frontend framework / UI | Later, when frontend work is scheduled |
 
 Auth for the initial scope is approved: email/password, JWT Bearer tokens, administrator bootstrap/seed, administrator add/remove of Support Agents.
+
+LLM / embeddings / retrieval for the initial scope is approved (Phase 3): OpenAI embeddings + chat, `pgvector` similarity search, embeddings required before document `READY`.
 
 Architecture direction (§3) and technical constraints (§4) are binding for implementation.
 

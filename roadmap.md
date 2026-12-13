@@ -22,7 +22,7 @@ Completion of a roadmap item requires successful validation, human review, and i
 | 0 | Project foundation | Approved domain, mission, tech stack, and roadmap | Completed |
 | 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | Completed |
 | 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Completed |
-| 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Not started |
+| 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Completed |
 | 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios; frontend polish later | Not started |
 
 Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder.
@@ -64,13 +64,13 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
-| P3-01 | Choose/confirm LLM + retrieval approach | P0-03, P2-03 | Not started | Must uphold grounding rules |
-| P3-02 | Agent question and retrieval over ready company documents | P2-03, P3-01 | Not started | BR-005; company-wide access |
-| P3-03 | Generated answer grounded only in company documents | P3-02 | Not started | BR-007 / INV-004 |
-| P3-04 | Always cite supporting sources with answers | P3-03 | Not started | BR-009 / INV-005 |
-| P3-05 | Insufficient-evidence behaviour | P3-03 | Not started | BR-008; clear cannot-answer; optional partial sources; no fabrication |
+| P3-01 | Choose/confirm LLM + retrieval approach | P0-03, P2-03 | Completed | OpenAI embeddings + chat; pgvector; agent-only ask; embed before READY — specs approved 2026-12-13 |
+| P3-02 | Agent question and retrieval over ready company documents | P2-03, P3-01 | Completed | `POST /answers`; READY-only retrieval; company-wide; human-tested; merged to `master` |
+| P3-03 | Generated answer grounded only in company documents | P3-02 | Completed | Prompt + retrieved excerpts only; tests + live FAQ ask |
+| P3-04 | Always cite supporting sources with answers | P3-03 | Completed | Sources with document/chunk identity and excerpt |
+| P3-05 | Insufficient-evidence behaviour | P3-03 | Completed | Clear cannot-answer path; no fabrication; tested |
 
-**Exit criteria:** SCN-002, SCN-005, SCN-006, and SCN-007 pass at the product behaviour level defined in specs.
+**Exit criteria:** Met — SCN-002, SCN-005, SCN-006, and SCN-007 covered at the product behaviour level in specs/tests and human-validated ask flows; merged to `master`.
 
 ## 7. Phase 4 — Hardening and review
 
@@ -94,9 +94,9 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 ## 9. Progress summary
 
-- **Completed:** Phase 0 foundation (P0-01–P0-04); Phase 1 identity and roles (P1-01–P1-03); Phase 2 document management and processing (P2-01–P2-05) — validated, human-reviewed/tested, merged to `master`.
-- **Next:** Phase 3 — agent answer assistance (`P3-01` onward); create feature branch + specs before implementation.
-- **Not started:** Phases 3–4.
+- **Completed:** Phase 0 foundation (P0-01–P0-04); Phase 1 identity and roles (P1-01–P1-03); Phase 2 document management and processing (P2-01–P2-05); Phase 3 agent answer assistance (P3-01–P3-05) — validated, human-reviewed/tested, merged to `master` (PR #2).
+- **Next:** Phase 4 — hardening and review (`P4-01` onward).
+- **Not started:** Phase 4.
 
 ## 10. Relationship to other documents
 
