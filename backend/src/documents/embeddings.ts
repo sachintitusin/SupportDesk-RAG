@@ -2,6 +2,7 @@ import { formatVectorLiteral } from "../llm/vectorLiteral.js";
 import { getLlmClient } from "../llm/llmRegistry.js";
 import { prisma } from "../prisma.js";
 
+// Prisma has no first-class vector field writes, so we store embeddings with raw SQL.
 export async function embedAndStoreChunks(
   chunkRows: Array<{ id: string; content: string }>,
 ): Promise<void> {

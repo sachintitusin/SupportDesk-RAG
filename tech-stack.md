@@ -6,9 +6,9 @@
 
 ## 1. Current repository context
 
-This repository currently centres on specification-driven project documentation. A `backend/` directory exists but does not yet contain application source in the working tree inspected when this document was first drafted.
+The repository holds specification-driven project documentation plus a working `backend/` Express API (auth/roles, document processing with embeddings, and grounded agent answers).
 
-Prior SupportDesk context used TypeScript, Express, Prisma, and PostgreSQL (PostgreSQL in Docker for development), including document upload, persistence, processing, text extraction, and chunking. That baseline is now the approved backend stack.
+Local development uses PostgreSQL in Docker with the `pgvector` extension. Feature work continues under `specs/` with dedicated branches.
 
 ## 2. Approved technology choices (initial)
 

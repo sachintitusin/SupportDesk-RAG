@@ -1,5 +1,6 @@
 import type { LlmClient } from "./types.js";
 
+// Swappable so tests can inject a fake client without calling OpenAI.
 let client: LlmClient | null = null;
 
 export function setLlmClient(next: LlmClient): void {

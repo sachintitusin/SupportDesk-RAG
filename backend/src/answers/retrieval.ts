@@ -11,6 +11,7 @@ export type RetrievedChunk = {
   similarity: number;
 };
 
+// Nearest READY chunks only, then drop hits below the similarity floor.
 export async function retrieveReadyChunks(
   queryEmbedding: number[],
 ): Promise<RetrievedChunk[]> {

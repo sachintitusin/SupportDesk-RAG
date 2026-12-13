@@ -38,6 +38,7 @@ export async function requireAuth(
   }
 }
 
+// Role checks stay on the server so the UI cannot bypass admin/agent boundaries.
 export function requireRole(...roles: Role[]) {
   return (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
     if (!req.auth || !roles.includes(req.auth.role)) {

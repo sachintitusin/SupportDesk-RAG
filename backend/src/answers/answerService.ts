@@ -68,6 +68,7 @@ function toSources(
   }));
 }
 
+// Embed question, retrieve READY chunks, then answer only from those excerpts.
 export async function askQuestion(rawQuestion: unknown): Promise<AnswerResponse> {
   const question = validateQuestion(rawQuestion);
   const llm = getLlmClient();
@@ -80,6 +81,7 @@ export async function askQuestion(rawQuestion: unknown): Promise<AnswerResponse>
   const retrieved = await retrieveReadyChunks(queryEmbedding);
   const sources = toSources(retrieved);
 
+  // No usable hits means we must not invent an answer.
   if (retrieved.length === 0) {
     return {
       status: "insufficient_evidence",
