@@ -1,8 +1,10 @@
 import { createApp } from "./app.js";
 import { config } from "./config.js";
 import { ensureAdministratorSeed } from "./auth/authService.js";
+import { ensureLlmClient } from "./llm/bootstrap.js";
 
 async function main(): Promise<void> {
+  ensureLlmClient();
   await ensureAdministratorSeed(config.adminEmail, config.adminPassword);
 
   const app = createApp();

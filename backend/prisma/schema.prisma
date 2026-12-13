@@ -44,11 +44,12 @@ model Document {
 }
 
 model DocumentChunk {
-  id         String   @id @default(cuid())
+  id         String                    @id @default(cuid())
   documentId String
-  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  document   Document                  @relation(fields: [documentId], references: [id], onDelete: Cascade)
   index      Int
   content    String
+  embedding  Unsupported("vector")?
 
   @@index([documentId])
 }
