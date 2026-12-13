@@ -1,6 +1,6 @@
 # SupportDesk — Product Mission
 
-> **Status:** Approved 2026-12-06  
+> **Status:** Approved 2026-12-06; delivery scope clarified for frontend 2026-12-13  
 > **Inputs:** Approved `domain-discovery.md` (DEC-010, 2026-12-06), `project-brief.md`  
 > **Purpose:** Define product purpose, users, problem, scope, and principles for the initial simple scope.
 
@@ -36,6 +36,7 @@ In scope for the simple initial product:
 - Agent question → retrieval → grounded generated answer with source citations.
 - Clear cannot-answer behaviour when company documents do not support an answer (optional partial sources; no fabricated answer).
 - Human-in-the-loop: agents evaluate answers; the system does not communicate with customers autonomously.
+- Web dashboard (SPA) so administrators and support agents can perform the above workflows in a UI—not API-only.
 
 ## 5. Out of scope (initial)
 
@@ -62,6 +63,8 @@ For the initial product, success means a support agent can:
 - Rely on admin-published company documents that are ready for use.
 - Ask a customer-related question and receive either a grounded, cited answer or a clear cannot-answer outcome.
 - Review sources before using the information with a customer.
+
+Administrators and agents should be able to do this through the product dashboard once the frontend phases are complete; the backend API already supports these behaviours.
 
 Detailed operational metrics may be refined later without changing this mission.
 

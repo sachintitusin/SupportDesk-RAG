@@ -26,7 +26,7 @@ The **backend API is complete** for the initial single-company scope:
 - Only successfully processed documents are available for search and answers
 - Agent Q&A with answers grounded in company docs, always-cited sources, and a clear “cannot answer” path when the docs don’t support a reply
 
-There is **no frontend yet**. You exercise the product through the HTTP API (or the automated tests).
+The **frontend dashboard is next** (React + Vite TypeScript SPA with shadcn/ui)—planned as roadmap Phases 5–7 (UX requirements → design system → implementation). Until that ships, you exercise the product through the HTTP API (or the automated tests).
 
 ## How the pieces fit
 
@@ -42,13 +42,16 @@ flowchart LR
 
 ## Tech at a glance
 
-TypeScript and Express for the API, Prisma on PostgreSQL with `pgvector` for storage and similarity search, and OpenAI for embeddings and chat. Local development runs Postgres in Docker.
+**Backend:** TypeScript, Express, Prisma, PostgreSQL + `pgvector`, OpenAI embeddings/chat. Local Postgres via Docker.
+
+**Frontend (scheduled):** React + Vite TypeScript SPA (no SSR), shadcn/ui. Internal dashboard—not a public SEO site.
 
 ## What’s in this repo
 
 | Path | What it’s for |
 |---|---|
 | [`backend/`](backend/) | The runnable API—setup, env, endpoints, and examples live in [`backend/README.md`](backend/README.md) |
+| `frontend/` | Planned SPA dashboard (not created until Phase 7 scaffold) |
 | [`mission.md`](mission.md) | Product purpose, users, and scope |
 | [`tech-stack.md`](tech-stack.md) | Approved technology and architecture constraints |
 | [`roadmap.md`](roadmap.md) | Phases, progress, and what’s deferred |
@@ -64,4 +67,6 @@ Bring up Postgres with Docker, then follow the setup in [`backend/README.md`](ba
 
 ## What’s next
 
-A frontend is the natural next delivery track when you’re ready to schedule it. Ideas like multi-tenant company isolation, finer-grained document access, and answer history are intentional later work—not part of the initial backend.
+**Phase 5:** list user flows → sitemap → page information arrangement, then approve before design work. After that: design system (Phase 6) and SPA implementation (Phase 7). See [`roadmap.md`](roadmap.md).
+
+Multi-tenant isolation, finer-grained document access, and answer history remain intentional later work.

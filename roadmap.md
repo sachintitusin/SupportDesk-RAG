@@ -1,19 +1,20 @@
 # SupportDesk — Roadmap
 
-> **Status:** Approved 2026-12-06  
+> **Status:** Updated 2026-12-13 (frontend phases scheduled; stack approved in `tech-stack.md`)  
 > **Inputs:** Approved `domain-discovery.md`, approved `mission.md`, approved `tech-stack.md`  
 
 > **Purpose:** Track development phases, features, dependencies, and progress for the initial simple scope.  
-> **Delivery note:** Initial delivery is **backend-only**; frontend is scheduled later and is not required to complete Phases 1–4.
+> **Delivery note:** Phases 0–4 delivered the **backend API**. Phases 5–7 deliver the **frontend SPA dashboard** against that API. Human owns commits and remote pushes (batch-wise).
 
 Completion of a roadmap item requires successful validation, human review, and integration into the main branch — not merely that code was written.
 
 ## 1. Delivery principles
 
 - Deliver the simplest reliable product that satisfies the approved initial domain.
-- One substantial feature at a time; dedicated branch + specs + TDD before implementation.
+- One substantial feature at a time; dedicated branch + specs + TDD before implementation (frontend requirements follow the flow → sitemap → page IA → design system sequence below).
 - Do not pull deferred future work (fine-grained ACL, multi-tenancy, manager role) into early phases.
 - Confirm or approve tech-stack decisions before large implementation spend.
+- Frontend does not re-implement authorization or grounding rules; the API remains the source of enforcement.
 
 ## 2. Phase overview
 
@@ -23,9 +24,12 @@ Completion of a roadmap item requires successful validation, human review, and i
 | 1 | Identity and roles | Company users with Administrator and Support Agent capabilities | Completed |
 | 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Completed |
 | 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Completed |
-| 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios; frontend polish later | Completed |
+| 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios | Completed |
+| 5 | Frontend UX requirements | User flows → sitemap → page information arrangement | Not started |
+| 6 | Frontend design system | shadcn baseline + palette, fonts, spacing, responsiveness | Not started |
+| 7 | Frontend implementation | React + Vite TypeScript SPA against the existing API | Not started |
 
-Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder.
+Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder (§9).
 
 ## 3. Phase 0 — Project foundation
 
@@ -82,7 +86,45 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 
 **Exit criteria:** Met — initial backend app is reviewable as a coherent whole against the approved mission; SCN suite + docs polish merged to `master`.
 
-## 8. Explicitly later (not scheduled for initial delivery)
+## 8. Phase 5 — Frontend UX requirements
+
+Requirements work before UI code. Capture under `specs/` (for example `specs/frontend-ux/`) and obtain explicit human approval before Phase 6.
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P5-01 | List user flows for Administrator and Support Agent | P4-03, tech-stack frontend approval | Not started | Cover existing API capabilities only; no new domain scope |
+| P5-02 | Derive sitemap (pages/screens) from the flows | P5-01 | Not started | SPA dashboard routes; role-aware access |
+| P5-03 | Define information arrangement per page | P5-02 | Not started | What content, actions, and empty/error/loading states each page shows |
+| P5-04 | Human approval of flows, sitemap, and page IA | P5-03 | Not started | Gate for design-system and implementation work |
+
+**Exit criteria:** Approved user flows, sitemap, and per-page information arrangement for the initial dashboard—aligned with mission and existing backend behaviour.
+
+## 9. Phase 6 — Frontend design system
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P6-01 | Establish shadcn/ui baseline in the planned `frontend/` app | P5-04 | Not started | Scaffold may start here or at the opening of Phase 7 if preferred; components follow shadcn |
+| P6-02 | Finalize visual tokens | P6-01 | Not started | Monochromatic base + one accent + black/gray shades; fonts; spacing; responsiveness |
+| P6-03 | Human approval of design system | P6-02 | Not started | Gate for feature UI implementation |
+
+**Exit criteria:** Approved design system (shadcn + tokens) ready to apply consistently across dashboard screens.
+
+## 10. Phase 7 — Frontend implementation
+
+Implement the approved sitemap against the existing API. Prefer batches that map cleanly to flows/pages; human commits and pushes.
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P7-01 | Scaffold React + Vite TypeScript SPA (`frontend/`) | P6-03 (or P6-01 if scaffold pulled earlier) | Not started | No SSR; env for API base URL; confirm frontend test approach |
+| P7-02 | Auth shell — login, session/JWT handling, role-aware routing | P7-01, P5-04 | Not started | Uses `/auth/login` and `/auth/me` |
+| P7-03 | Administrator — agent management UI | P7-02 | Not started | Create/remove agents per approved IA |
+| P7-04 | Administrator — document management UI | P7-02 | Not started | Upload/list/replace/remove; show processing status |
+| P7-05 | Support Agent — ask / answer UI with sources and insufficient-evidence | P7-02 | Not started | Grounded answer review; no customer-facing chat |
+| P7-06 | Frontend hardening and docs sync | P7-03, P7-04, P7-05 | Not started | README/run instructions; consistency with mission and API |
+
+**Exit criteria:** Approved dashboard covers admin and agent flows from Phase 5 against the live API; role boundaries and grounding behaviour remain correct server-side.
+
+## 11. Explicitly later (not scheduled for initial delivery)
 
 | ID | Item | Why deferred |
 |---|---|---|
@@ -92,15 +134,16 @@ Future multi-tenant and fine-grained access work is intentionally **not** phased
 | LATER-04 | Full membership/departure lifecycle (invite flows, suspension, auto-departure) | Q-005 partly narrowed: admin add/remove agents is in Phase 1; richer lifecycle still later |
 | LATER-05 | Answer feedback and query history | Deferred for simple scope |
 
-## 9. Progress summary
+## 12. Progress summary
 
-- **Completed:** Phase 0–4 initial backend delivery (P0–P4) — validated, human-reviewed/tested, merged to `master` (answers PR #2; hardening merged).
-- **Next:** Frontend (deferred) or later items in §8 when scheduled.
-- **Not started:** Frontend and LATER-01–LATER-05.
+- **Completed:** Phase 0–4 initial backend delivery (P0–P4) — validated, human-reviewed/tested, merged to `master`.
+- **Next:** Phase 5 — frontend UX requirements (user flows → sitemap → page IA).
+- **Scheduled:** Phases 5–7 (frontend requirements, design system, implementation).
+- **Not started:** Phases 5–7 and LATER-01–LATER-05.
 
-## 10. Relationship to other documents
+## 13. Relationship to other documents
 
 - `mission.md` defines what “done” means for the product.
-- `tech-stack.md` constrains how phases are implemented.
+- `tech-stack.md` constrains how phases are implemented (including React + Vite SPA and shadcn).
 - `domain-discovery.md` supplies the rules each phase must preserve.
 - Each substantial roadmap item still needs feature specs under `specs/` before implementation.

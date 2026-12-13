@@ -62,11 +62,11 @@ These are future directions, not requirements for the initial simple scope. Init
 
 ## 7. Existing implementation context
 
-SupportDesk is not necessarily a greenfield project. The current implementation has been developed using a TypeScript backend stack, including Express, Prisma, and PostgreSQL, with PostgreSQL running in Docker during development.
+SupportDesk’s **backend** is implemented as a TypeScript Express API with Prisma and PostgreSQL (`pgvector`) in Docker for local development. Auth/roles, document upload and processing (extract, chunk, embed), and grounded agent answers with citations are in place. Authoritative technical choices live in `tech-stack.md`.
 
-The existing work has included document upload and persistence, document processing, text extraction, and chunking. The current Prisma domain includes document and document-chunk concepts, and a basic ingestion lifecycle has been implemented.
+A **frontend dashboard** is scheduled next: React + Vite TypeScript SPA (no SSR) with shadcn/ui, planned via user flows → sitemap → page IA → design system → implementation (`roadmap.md` Phases 5–7).
 
-This section is a contextual summary, not an authoritative technical specification. The agent must inspect the repository and current technical documentation before relying on implementation details. The approved `tech-stack.md`, once created, will be the canonical technical reference.
+This section is a contextual summary, not an authoritative technical specification. Inspect the repository and current docs before relying on implementation details.
 
 ## 8. Deferred and future topics
 
@@ -82,9 +82,9 @@ Tracked in `domain-discovery.md`, including:
 
 - `methodology/domain-discovery.md` defines the reusable process for discovering a project's domain.
 - `domain-discovery.md` records SupportDesk-specific domain findings; the initial domain understanding was approved on 2026-12-06.
-- `mission.md` will define the approved product mission, purpose, users, and scope.
-- `tech-stack.md` will define approved technology and architecture decisions.
-- `roadmap.md` will track development phases, dependencies, and overall progress.
-- `specs/` will contain approved feature-specific requirements, plans, and validation criteria.
+- `mission.md` defines the approved product mission, purpose, users, and scope.
+- `tech-stack.md` defines approved technology and architecture decisions (including frontend).
+- `roadmap.md` tracks development phases, dependencies, and overall progress.
+- `specs/` contains approved feature-specific requirements, plans, and validation criteria.
 
 This brief may be refined as the product evolves. Changes to domain rules must be reflected in the domain discovery record and explicitly approved where consequential.

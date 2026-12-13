@@ -1,42 +1,45 @@
 # SupportDesk — Tech Stack
 
-> **Status:** Approved 2026-12-06  
-> **Inputs:** Approved domain understanding, approved `mission.md` / `roadmap.md`, human confirmation of backend baseline and test runner  
-> **Purpose:** Record technology choices, architecture direction, and technical constraints for the initial **backend-first** scope.
+> **Status:** Approved 2026-12-06; frontend choices approved 2026-12-13  
+> **Inputs:** Approved domain understanding, approved `mission.md` / `roadmap.md`, human confirmation of backend baseline, test runner, and frontend stack  
+> **Purpose:** Record technology choices, architecture direction, and technical constraints for the product (backend complete; frontend scheduled).
 
 ## 1. Current repository context
 
-The repository holds specification-driven project documentation plus a working `backend/` Express API (auth/roles, document processing with embeddings, and grounded agent answers).
+The repository holds specification-driven project documentation, a working `backend/` Express API (auth/roles, document processing with embeddings, and grounded agent answers), and scheduled frontend work for a TypeScript SPA dashboard.
 
-Local development uses PostgreSQL in Docker with the `pgvector` extension. Feature work continues under `specs/` with dedicated branches.
+Local development uses PostgreSQL in Docker with the `pgvector` extension. Feature work continues under `specs/` with dedicated branches. Commits and remote pushes are owned by the human developer (batch-wise as preferred).
 
-## 2. Approved technology choices (initial)
+## 2. Approved technology choices
 
 | Area | Choice | Status | Decide when | Notes |
 |---|---|---|---|---|
-| Language | TypeScript | **Approved** | Done | Backend language |
-| Backend runtime / API | Node.js + Express | **Approved** | Done | HTTP API for the backend-first product |
+| Language | TypeScript | **Approved** | Done | Backend and frontend |
+| Backend runtime / API | Node.js + Express | **Approved** | Done | HTTP API consumed by the SPA |
 | Persistence | PostgreSQL | **Approved** | Done | Docker for local development |
-| Data access | Prisma | **Approved** | Done | ORM / migrations; document and chunk concepts expected |
-| Testing | Node.js test runner (`node:test`) + tsx + Supertest | **Approved** (adjusted) | Done | Originally Vitest; switched because Windows Application Control blocked Rollup’s native binary on this machine. Supertest remains for HTTP API tests. |
+| Data access | Prisma | **Approved** | Done | ORM / migrations; document and chunk concepts |
+| Backend testing | Node.js test runner (`node:test`) + tsx + Supertest | **Approved** (adjusted) | Done | Originally Vitest; switched because Windows Application Control blocked Rollup’s native binary on this machine. Supertest remains for HTTP API tests. |
 | Auth / identity | Email/password + JWT Bearer; admin provisions agents | **Approved** (Phase 1) | Done for initial scope | Seed/bootstrap admin; no agent self sign-up; admin add/remove agents (hard delete) |
 | LLM / embeddings / retrieval | OpenAI embeddings (`text-embedding-3-small`) + chat (`gpt-4o-mini`); PostgreSQL `pgvector` | **Approved** (Phase 3) | Done for initial scope | Embed during document processing; agent-only ask; grounding/citations/insufficient-evidence enforced in API |
-| Frontend | Deferred | Deferred | **Later** | Initial delivery is backend-only |
+| Frontend app | React + Vite, TypeScript-only SPA (no SSR) | **Approved** (2026-12-13) | Done for initial UI | Internal dashboard; SEO / public search visibility not required |
+| UI / design system | shadcn/ui | **Approved** (2026-12-13) | Done as baseline | Theme to be finalized in roadmap Phase 6 (mono + accent + black/gray scale, fonts, spacing, responsiveness) |
+| Frontend testing | Decide at scaffold | Open | When scaffolding `frontend/` | Prefer behaviour tests that do not fight the local toolchain; may reuse or avoid Vitest depending on environment |
 
-### Test runner rationale
+### Test runner rationale (backend)
 
-**Vitest** is the default test runner: fast, TypeScript-native, and a good fit for Red-Green-Refactor. **Supertest** is included for Express route/API behaviour tests without requiring a frontend.
+**Vitest** remains a strong default where the environment allows it. This machine previously blocked Rollup’s native binary under Application Control, so the backend suite uses `node:test` + `tsx` + Supertest instead. Supertest covers Express route/API behaviour without a frontend.
 
-## 3. Architecture direction (initial)
+## 3. Architecture direction
 
 High-level direction only — not a detailed design:
 
 - **Single-company deployment** initially, while avoiding needless barriers to later multi-tenant isolation (CON-002 / FUT-001).
-- **Separate concerns** where practical: document management/processing, retrieval, and answer generation should not bury authorization and grounding rules in a future UI alone.
-- **Server-side enforcement** of role capabilities and document readiness (agents cannot manage documents; only successfully processed documents are searchable).
+- **Separate concerns** where practical: document management/processing, retrieval, and answer generation should not bury authorization and grounding rules in the UI alone.
+- **Server-side enforcement** of role capabilities and document readiness (agents cannot manage documents; only successfully processed documents are searchable). The SPA reflects these rules; it does not replace them.
 - **Grounding and citation** are product rules (BR-007–BR-009 / INV-004–INV-005), not optional presentation details.
-- Prefer the **simplest structure** that reliably delivers the approved initial workflows; do not introduce speculative multi-tenant or fine-grained-ACL frameworks early.
-- **Backend-first:** expose behaviour via API; frontend is out of the current delivery scope.
+- Prefer the **simplest structure** that reliably delivers the approved workflows; do not introduce speculative multi-tenant or fine-grained-ACL frameworks early.
+- **SPA + API:** the React/Vite client calls the existing Express API with JWT Bearer tokens. No SSR and no public marketing/SEO surface for the initial dashboard.
+- **Frontend folder:** expect a top-level `frontend/` app alongside `backend/` when implementation begins.
 
 ## 4. Technical constraints
 
@@ -45,30 +48,44 @@ High-level direction only — not a detailed design:
 | TECH-001 | Implement only what the approved mission/roadmap/specs require. | Agreed engineering principle |
 | TECH-002 | Preserve a feasible path to multi-tenant organization isolation without implementing full multi-tenancy now. | Agreed direction |
 | TECH-003 | Do not implement fine-grained document ACL in the initial product. | Agreed (CON-003 / FUT-002) |
-| TECH-004 | Authorization and document-readiness rules must be enforceable on the server/API, not only in a future client UI. | Engineering requirement |
+| TECH-004 | Authorization and document-readiness rules must be enforceable on the server/API, not only in the client UI. | Engineering requirement |
 | TECH-005 | Generated answers must not be allowed to depend on general model knowledge outside retrieved company documents. | Domain rule BR-007 / INV-004 |
 | TECH-006 | Secrets and credentials must not be committed or exposed in logs/responses. | Engineering requirement |
 | TECH-007 | Agents must not run Prisma migrate / db push / schema-mutating `db execute` (or equivalent) without explicit human approval; the human applies migrations. | Engineering requirement |
+| TECH-008 | Frontend is a TypeScript SPA (React + Vite); do not introduce SSR or SEO-oriented rendering for the initial dashboard. | Agreed (2026-12-13) |
 
 ## 5. Engineering conventions
 
 Follow `AGENTS.md` and `.cursor/rules/`:
 
 - Specification-driven development for substantial features (`specs/<feature>/`).
-- Test-first development by default (Red-Green-Refactor) using Vitest/Supertest.
-- Sequential, human-directed git workflow; no agent pushes to remote.
+- Test-first development by default (Red-Green-Refactor) where practical.
+- Sequential, human-directed git workflow; the human owns commits and remote pushes (batch-wise as preferred). Agents must not push to remote.
 - Agents may author schema/migration files but must not apply them without explicit human approval (TECH-007; `.cursor/rules/database-operations.mdc`).
 - Minimal sufficient engineering; no speculative abstractions.
+
+### Frontend requirements workflow
+
+Before substantial frontend UI implementation, requirements work follows this order (see roadmap Phase 5–6):
+
+1. List the user flows to support (from the approved domain and existing API).
+2. Derive the sitemap (pages/screens) from those flows.
+3. Define information arrangement on each page.
+4. Finalize the design system (shadcn baseline + palette, fonts, spacing, responsiveness).
+5. Implement in batches; human reviews, commits, and pushes.
 
 ## 6. Deferred technical decisions
 
 | Decision | When |
 |---|---|
-| Frontend framework / UI | Later, when frontend work is scheduled |
+| Frontend test runner / tooling detail | At `frontend/` scaffold (Phase 7) |
+| Exact shadcn theme tokens (accent, type scale, spacing scale, breakpoints) | Phase 6 design-system approval |
 
 Auth for the initial scope is approved: email/password, JWT Bearer tokens, administrator bootstrap/seed, administrator add/remove of Support Agents.
 
 LLM / embeddings / retrieval for the initial scope is approved (Phase 3): OpenAI embeddings + chat, `pgvector` similarity search, embeddings required before document `READY`.
+
+Frontend app and design-system baseline are approved (2026-12-13): React + Vite TypeScript SPA, shadcn/ui.
 
 Architecture direction (§3) and technical constraints (§4) are binding for implementation.
 
@@ -76,5 +93,5 @@ Architecture direction (§3) and technical constraints (§4) are binding for imp
 
 - `mission.md` defines product purpose and scope.
 - `domain-discovery.md` defines domain rules the stack must uphold.
-- `roadmap.md` sequences work that will exercise and refine deferred choices.
+- `roadmap.md` sequences work that will exercise and refine remaining UI decisions.
 - Feature `specs/` will record concrete design within this approved stack.
