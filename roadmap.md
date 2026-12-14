@@ -1,6 +1,6 @@
 # SupportDesk — Roadmap
 
-> **Status:** Updated 2026-12-13 (frontend phases scheduled; stack approved in `tech-stack.md`)  
+> **Status:** Updated 2026-12-14 (Phase 5 UX requirements completed; Phase 6 next)  
 > **Inputs:** Approved `domain-discovery.md`, approved `mission.md`, approved `tech-stack.md`  
 
 > **Purpose:** Track development phases, features, dependencies, and progress for the initial simple scope.  
@@ -25,7 +25,7 @@ Completion of a roadmap item requires successful validation, human review, and i
 | 2 | Document management and processing | Admin upload/replace/remove; usable only after successful processing | Completed |
 | 3 | Agent answer assistance | Grounded Q&A with citations and insufficient-evidence behaviour | Completed |
 | 4 | Hardening and review | End-to-end API/domain validation against agreed scenarios | Completed |
-| 5 | Frontend UX requirements | User flows → sitemap → page information arrangement | Not started |
+| 5 | Frontend UX requirements | User flows → sitemap → page information arrangement | Completed |
 | 6 | Frontend design system | shadcn baseline + palette, fonts, spacing, responsiveness | Not started |
 | 7 | Frontend implementation | React + Vite TypeScript SPA against the existing API | Not started |
 
@@ -92,12 +92,12 @@ Requirements work before UI code. Capture under `specs/` (for example `specs/fro
 
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
-| P5-01 | List user flows for Administrator and Support Agent | P4-03, tech-stack frontend approval | Not started | Cover existing API capabilities only; no new domain scope |
-| P5-02 | Derive sitemap (pages/screens) from the flows | P5-01 | Not started | SPA dashboard routes; role-aware access |
-| P5-03 | Define information arrangement per page | P5-02 | Not started | What content, actions, and empty/error/loading states each page shows |
-| P5-04 | Human approval of flows, sitemap, and page IA | P5-03 | Not started | Gate for design-system and implementation work |
+| P5-01 | List user flows for Administrator and Support Agent | P4-03, tech-stack frontend approval | Completed | Approved 2026-12-14; includes `GET /agents` |
+| P5-02 | Derive sitemap (pages/screens) from the flows | P5-01 | Completed | Approved 2026-12-14; admin home Documents, agent home Ask |
+| P5-03 | Define information arrangement per page | P5-02 | Completed | Approved 2026-12-14 in `specs/frontend-ux/requirements.md` |
+| P5-04 | Human approval of flows, sitemap, and page IA | P5-03 | Completed | Phase 5 UX package approved 2026-12-14 |
 
-**Exit criteria:** Approved user flows, sitemap, and per-page information arrangement for the initial dashboard—aligned with mission and existing backend behaviour.
+**Exit criteria:** Met — approved user flows, sitemap, and per-page information arrangement for the initial dashboard.
 
 ## 9. Phase 6 — Frontend design system
 
@@ -136,10 +136,10 @@ Implement the approved sitemap against the existing API. Prefer batches that map
 
 ## 12. Progress summary
 
-- **Completed:** Phase 0–4 initial backend delivery (P0–P4) — validated, human-reviewed/tested, merged to `master`.
-- **Next:** Phase 5 — frontend UX requirements (user flows → sitemap → page IA).
-- **Scheduled:** Phases 5–7 (frontend requirements, design system, implementation).
-- **Not started:** Phases 5–7 and LATER-01–LATER-05.
+- **Completed:** Phase 0–4 backend; Phase 5 frontend UX requirements (flows, sitemap, page IA approved in `specs/frontend-ux/`).
+- **Next:** Phase 6 — design system (shadcn + visual tokens).
+- **Scheduled:** Phases 6–7 (design system, SPA implementation).
+- **Not started:** Phases 6–7 and LATER-01–LATER-05.
 
 ## 13. Relationship to other documents
 
