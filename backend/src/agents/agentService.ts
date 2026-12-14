@@ -12,6 +12,14 @@ export class AgentServiceError extends Error {
   }
 }
 
+export async function listSupportAgents(): Promise<PublicUser[]> {
+  const users = await prisma.user.findMany({
+    where: { role: Role.SUPPORT_AGENT },
+    orderBy: { email: "asc" },
+  });
+  return users.map(toPublicUser);
+}
+
 export async function createSupportAgent(
   email: string,
   password: string,
