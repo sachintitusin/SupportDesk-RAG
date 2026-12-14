@@ -8,6 +8,7 @@ import {
 import {
   AgentServiceError,
   createSupportAgent,
+  listSupportAgents,
   removeSupportAgent,
 } from "./agentService.js";
 
@@ -17,6 +18,16 @@ const createAgentSchema = z.object({
 });
 
 export const agentsRouter = Router();
+
+agentsRouter.get(
+  "/",
+  requireAuth,
+  requireRole(Role.ADMINISTRATOR),
+  async (_req, res) => {
+    const agents = await listSupportAgents();
+    res.status(200).json({ agents });
+  },
+);
 
 agentsRouter.post(
   "/",

@@ -138,4 +138,91 @@ describe("agent provisioning", () => {
 
     assert.equal(duplicate.status, 409);
   });
+
+  it("allows an administrator to list support agents without secrets", async () => {
+    const adminToken = await loginAs(app, ADMIN_EMAIL, ADMIN_PASSWORD);
+
+    const emptyList = await request(app)
+      .get("/agents")
+      .set("Authorization", `Bearer ${adminToken}`);
+
+    assert.equal(emptyList.status, 200);
+    assert.deepEqual(emptyList.body.agents, []);
+
+    const first = await request(app)
+      .post("/agents")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({
+        email: "zeta@example.com",
+        password: "AgentPassword123!",
+      });
+    const second = await request(app)
+      .post("/agents")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({
+        email: "alpha@example.com",
+        password: "AgentPassword123!",
+      });
+
+    const listResponse = await request(app)
+      .get("/agents")
+      .set("Authorization", `Bearer ${adminToken}`);
+
+    assert.equal(listResponse.status, 200);
+    assert.equal(Array.isArray(listResponse.body.agents), true);
+    assert.equal(listResponse.body.agents.length, 2);
+    assert.deepEqual(
+      listResponse.body.agents.map(
+        (agent: { email: string }) => agent.email,
+      ),
+      ["alpha@example.com", "zeta@example.com"],
+    );
+
+    for (const agent of listResponse.body.agents) {
+      assert.equal(agent.role, "SUPPORT_AGENT");
+      assert.equal(typeof agent.id, "string");
+      assert.equal("passwordHash" in agent, false);
+    }
+
+    const ids = new Set(
+      listResponse.body.agents.map((agent: { id: string }) => agent.id),
+    );
+    assert.equal(ids.has(first.body.user.id), true);
+    assert.equal(ids.has(second.body.user.id), true);
+    assert.equal(
+      listResponse.body.agents.some(
+        (agent: { email: string }) => agent.email === ADMIN_EMAIL,
+      ),
+      false,
+    );
+  });
+
+  it("forbids a support agent from listing agents", async () => {
+    const adminToken = await loginAs(app, ADMIN_EMAIL, ADMIN_PASSWORD);
+
+    await request(app)
+      .post("/agents")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({
+        email: "agent@example.com",
+        password: "AgentPassword123!",
+      });
+
+    const agentToken = await loginAs(
+      app,
+      "agent@example.com",
+      "AgentPassword123!",
+    );
+
+    const listAttempt = await request(app)
+      .get("/agents")
+      .set("Authorization", `Bearer ${agentToken}`);
+
+    assert.equal(listAttempt.status, 403);
+  });
+
+  it("rejects unauthenticated agent list", async () => {
+    const listAttempt = await request(app).get("/agents");
+    assert.equal(listAttempt.status, 401);
+  });
 });

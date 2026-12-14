@@ -71,6 +71,7 @@ Common statuses: `400` validation, `401` unauthenticated, `403` forbidden, `404`
 | GET | `/health` | — | Liveness |
 | POST | `/auth/login` | — | Returns JWT |
 | GET | `/auth/me` | Bearer | Current user |
+| GET | `/agents` | Administrator | List Support Agents |
 | POST | `/agents` | Administrator | Create Support Agent |
 | DELETE | `/agents/:id` | Administrator | Hard-delete Support Agent |
 | POST | `/documents` | Administrator | Upload PDF/txt/md; embeds before `READY` |
