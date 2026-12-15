@@ -80,6 +80,11 @@ Common statuses: `400` validation, `401` unauthenticated, `403` forbidden, `404`
 | PUT | `/documents/:id` | Administrator | Replace file |
 | DELETE | `/documents/:id` | Administrator | Hard-delete |
 | POST | `/answers` | Support Agent | Grounded answer + sources, or insufficient evidence |
+| GET | `/settings/custom-prompt` | Administrator | Current custom prompt (`{ "customPrompt": "..." }`; core never returned) |
+| PUT | `/settings/custom-prompt` | Administrator | Save custom prompt (empty allowed; max 5000 chars after trim) |
+| POST | `/settings/custom-prompt/reset` | Administrator | Clear custom prompt immediately |
+
+Ask completions always use a fixed server-side core system prompt plus the stored custom prompt (if any). The custom prompt may tune tone/hardness/phrasing only; format, grounding, IR-only scope, and safety rules stay in the core.
 
 ## Example flows
 
@@ -102,6 +107,16 @@ curl.exe -X POST http://localhost:3000/documents -H "Authorization: Bearer ADMIN
 ```
 
 Successful processing returns `status: "READY"`. Embedding or extract failures return `status: "FAILED"` with `failureReason`.
+
+### Admin custom prompt
+
+```powershell
+curl.exe -X GET http://localhost:3000/settings/custom-prompt -H "Authorization: Bearer ADMIN_TOKEN"
+
+curl.exe -X PUT http://localhost:3000/settings/custom-prompt -H "Authorization: Bearer ADMIN_TOKEN" -H "Content-Type: application/json" -d "{\"customPrompt\":\"Prefer a concise tone. When related content exists, say so clearly.\"}"
+
+curl.exe -X POST http://localhost:3000/settings/custom-prompt/reset -H "Authorization: Bearer ADMIN_TOKEN"
+```
 
 ### Agent ask
 

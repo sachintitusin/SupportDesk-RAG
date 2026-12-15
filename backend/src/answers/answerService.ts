@@ -1,5 +1,7 @@
+import { composeAnswerSystemPrompt } from "../llm/answerSystemPrompt.js";
 import { getLlmClient } from "../llm/llmRegistry.js";
 import { INSUFFICIENT_EVIDENCE_MESSAGE } from "../llm/types.js";
+import { getCustomPrompt } from "../settings/settingsService.js";
 import { retrieveReadyChunks } from "./retrieval.js";
 
 export class AnswerServiceError extends Error {
@@ -90,12 +92,16 @@ export async function askQuestion(rawQuestion: unknown): Promise<AnswerResponse>
     };
   }
 
+  const { customPrompt } = await getCustomPrompt();
+  const systemPrompt = composeAnswerSystemPrompt(customPrompt);
+
   const completion = await llm.completeAnswer({
     question,
     excerpts: retrieved.map((chunk) => ({
       chunkId: chunk.chunkId,
       text: chunk.excerpt,
     })),
+    systemPrompt,
   });
 
   if (completion.status === "answered") {

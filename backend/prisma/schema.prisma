@@ -53,3 +53,10 @@ model DocumentChunk {
 
   @@index([documentId])
 }
+
+// Single-row deployment settings. Custom prompt only — core prompt stays in code.
+model AppSettings {
+  id           String   @id @default("default")
+  customPrompt String   @default("")
+  updatedAt    DateTime @updatedAt
+}

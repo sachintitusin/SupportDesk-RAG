@@ -5,13 +5,6 @@ import {
   type LlmClient,
 } from "./types.js";
 
-const SYSTEM_PROMPT = `You answer support-agent questions using ONLY the provided company document excerpts.
-If the excerpts do not contain enough information to answer, respond with insufficient evidence.
-Do not use general knowledge outside the excerpts.
-Return JSON only with one of these shapes:
-{"status":"answered","answer":"..."}
-{"status":"insufficient_evidence","message":"Cannot answer from available company documents."}`;
-
 function parseCompletion(raw: string): AnswerCompletion {
   try {
     const parsed = JSON.parse(raw) as {
@@ -85,7 +78,7 @@ export function createOpenAiLlmClient(apiKey = config.openaiApiKey): LlmClient {
         .map((item) => item.embedding);
     },
 
-    async completeAnswer({ question, excerpts }): Promise<AnswerCompletion> {
+    async completeAnswer({ question, excerpts, systemPrompt }): Promise<AnswerCompletion> {
       const excerptBlock = excerpts
         .map(
           (excerpt, index) =>
@@ -99,7 +92,7 @@ export function createOpenAiLlmClient(apiKey = config.openaiApiKey): LlmClient {
         model: config.chatModel,
         response_format: { type: "json_object" },
         messages: [
-          { role: "system", content: SYSTEM_PROMPT },
+          { role: "system", content: systemPrompt },
           {
             role: "user",
             content: `Question:\n${question}\n\nCompany document excerpts:\n${excerptBlock}`,

@@ -12,6 +12,7 @@ export interface LlmClient {
   completeAnswer(input: {
     question: string;
     excerpts: AnswerExcerpt[];
+    systemPrompt: string;
   }): Promise<AnswerCompletion>;
 }
 

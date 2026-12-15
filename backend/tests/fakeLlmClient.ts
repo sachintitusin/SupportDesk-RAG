@@ -11,6 +11,7 @@ export type FakeLlmOptions = {
   complete?: (input: {
     question: string;
     excerpts: AnswerExcerpt[];
+    systemPrompt: string;
   }) => Promise<AnswerCompletion> | AnswerCompletion;
 };
 
