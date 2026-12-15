@@ -21,6 +21,7 @@ export async function resetDatabase(): Promise<void> {
   useFakeLlm();
   await prisma.documentChunk.deleteMany();
   await prisma.document.deleteMany();
+  await prisma.appSettings.deleteMany();
   await prisma.user.deleteMany();
 }
 
