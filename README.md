@@ -26,7 +26,7 @@ The **backend API is complete** for the initial single-company scope:
 - Only successfully processed documents are available for search and answers
 - Agent Q&A with answers grounded in company docs, always-cited sources, and a clear “cannot answer” path when the docs don’t support a reply
 
-The **frontend dashboard is next** (React + Vite TypeScript SPA with shadcn/ui)—planned as roadmap Phases 5–7 (UX requirements → design system → implementation). Until that ships, you exercise the product through the HTTP API (or the automated tests).
+The **frontend dashboard** is a React + Vite TypeScript SPA (`frontend/`) with the approved zinc + teal theme. UX requirements and design system are approved; page implementation is in progress on the frontend branch.
 
 ## How the pieces fit
 
@@ -44,14 +44,14 @@ flowchart LR
 
 **Backend:** TypeScript, Express, Prisma, PostgreSQL + `pgvector`, OpenAI embeddings/chat. Local Postgres via Docker.
 
-**Frontend (scheduled):** React + Vite TypeScript SPA (no SSR), shadcn/ui. Internal dashboard—not a public SEO site.
+**Frontend:** React + Vite TypeScript SPA (no SSR), shadcn-style UI, IBM Plex Sans. Internal dashboard—not a public SEO site. See [`frontend/README.md`](frontend/README.md).
 
 ## What’s in this repo
 
 | Path | What it’s for |
 |---|---|
 | [`backend/`](backend/) | The runnable API—setup, env, endpoints, and examples live in [`backend/README.md`](backend/README.md) |
-| `frontend/` | Planned SPA dashboard (not created until Phase 7 scaffold) |
+| [`frontend/`](frontend/) | SPA dashboard — setup in [`frontend/README.md`](frontend/README.md) |
 | [`mission.md`](mission.md) | Product purpose, users, and scope |
 | [`tech-stack.md`](tech-stack.md) | Approved technology and architecture constraints |
 | [`roadmap.md`](roadmap.md) | Phases, progress, and what’s deferred |
@@ -63,10 +63,9 @@ Work is specification-driven: substantial features get a `specs/<feature>/` pack
 
 ## Getting started
 
-Bring up Postgres with Docker, then follow the setup in [`backend/README.md`](backend/README.md)—env file, migrations, seed admin, `npm run dev`, and `npm test`. That README also has the endpoint list and example admin/agent flows.
+1. Bring up Postgres with Docker, then follow [`backend/README.md`](backend/README.md) (env, migrate, seed, `npm run dev`).
+2. In another terminal, `cd frontend && npm install && npm run dev` (http://localhost:5173; proxies API to port 3000).
 
 ## What’s next
 
-**Phase 5:** list user flows → sitemap → page information arrangement, then approve before design work. After that: design system (Phase 6) and SPA implementation (Phase 7). See [`roadmap.md`](roadmap.md).
-
-Multi-tenant isolation, finer-grained document access, and answer history remain intentional later work.
+Finish frontend hardening/docs as needed, then review and merge. Multi-tenant isolation, finer-grained document access, and answer history remain later work. See [`roadmap.md`](roadmap.md).
