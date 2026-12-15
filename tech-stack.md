@@ -6,7 +6,7 @@
 
 ## 1. Current repository context
 
-The repository holds specification-driven project documentation, a working `backend/` Express API (auth/roles, document processing with embeddings, and grounded agent answers), and scheduled frontend work for a TypeScript SPA dashboard.
+The repository holds specification-driven project documentation, a working `backend/` Express API (auth/roles, document processing with embeddings, and grounded agent answers), and a `frontend/` React + Vite TypeScript SPA dashboard.
 
 Local development uses PostgreSQL in Docker with the `pgvector` extension. Feature work continues under `specs/` with dedicated branches. Commits and remote pushes are owned by the human developer (batch-wise as preferred).
 
@@ -79,7 +79,8 @@ Before substantial frontend UI implementation, requirements work follows this or
 | Decision | When |
 |---|---|
 | Frontend test runner / tooling detail | At `frontend/` scaffold (Phase 7) |
-| Exact shadcn theme tokens (accent, type scale, spacing scale, breakpoints) | Phase 6 design-system approval |
+
+Phase 6 design tokens are approved in `specs/frontend-design-system/requirements.md`: zinc neutrals, teal accent, emerald/amber/red status, IBM Plex Sans (free OFL), light theme only, shadcn New York.
 
 Auth for the initial scope is approved: email/password, JWT Bearer tokens, administrator bootstrap/seed, administrator add/remove of Support Agents.
 
