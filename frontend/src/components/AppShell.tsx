@@ -25,6 +25,7 @@ export function AppShell() {
               <>
                 <ShellNav to="/documents">Documents</ShellNav>
                 <ShellNav to="/agents">Agents</ShellNav>
+                <ShellNav to="/settings">Settings</ShellNav>
               </>
             ) : (
               <ShellNav to="/ask">Ask</ShellNav>
