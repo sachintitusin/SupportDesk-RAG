@@ -12,7 +12,7 @@ npm run dev
 
 App: http://localhost:5173  
 
-Backend should be running on http://localhost:3000. Dev server proxies `/auth`, `/agents`, `/documents`, `/answers`, and `/health`.
+Backend should be running on http://localhost:3000. Dev server proxies `/auth`, `/agents`, `/documents`, `/answers`, `/settings`, and `/health`.
 
 Optional: copy `.env.example` to `.env` and set `VITE_API_BASE_URL` if you are not using the proxy.
 
@@ -29,5 +29,5 @@ Optional: copy `.env.example` to `.env` and set `VITE_API_BASE_URL` if you are n
 | Path | Role |
 |---|---|
 | `/login` | Public |
-| `/documents`, `/documents/:id`, `/agents` | Administrator |
+| `/documents`, `/documents/:id`, `/agents`, `/settings` | Administrator |
 | `/ask` | Support Agent |

@@ -7,6 +7,7 @@ import { AskPage } from "@/pages/AskPage";
 import { DocumentDetailPage } from "@/pages/DocumentDetailPage";
 import { DocumentsPage } from "@/pages/DocumentsPage";
 import { LoginPage } from "@/pages/LoginPage";
+import { SettingsPage } from "@/pages/SettingsPage";
 
 function HomeRedirect() {
   const { user, booting } = useAuth();
@@ -63,6 +64,14 @@ export default function App() {
               element={
                 <RequireAuth role="ADMINISTRATOR">
                   <AgentsPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/settings"
+              element={
+                <RequireAuth role="ADMINISTRATOR">
+                  <SettingsPage />
                 </RequireAuth>
               }
             />

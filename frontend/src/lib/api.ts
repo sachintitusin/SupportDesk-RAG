@@ -234,3 +234,50 @@ export async function askQuestion(
   }
   return response.json() as Promise<AskResult>;
 }
+
+export type CustomPromptSettings = {
+  customPrompt: string;
+};
+
+export async function getCustomPrompt(
+  token: string,
+): Promise<CustomPromptSettings> {
+  const response = await fetch(`${API_BASE}/settings/custom-prompt`, {
+    headers: authHeaders(token),
+  });
+  if (!response.ok) {
+    throw await parseError(response);
+  }
+  return response.json() as Promise<CustomPromptSettings>;
+}
+
+export async function saveCustomPrompt(
+  token: string,
+  customPrompt: string,
+): Promise<CustomPromptSettings> {
+  const response = await fetch(`${API_BASE}/settings/custom-prompt`, {
+    method: "PUT",
+    headers: {
+      ...authHeaders(token),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ customPrompt }),
+  });
+  if (!response.ok) {
+    throw await parseError(response);
+  }
+  return response.json() as Promise<CustomPromptSettings>;
+}
+
+export async function resetCustomPrompt(
+  token: string,
+): Promise<CustomPromptSettings> {
+  const response = await fetch(`${API_BASE}/settings/custom-prompt/reset`, {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+  if (!response.ok) {
+    throw await parseError(response);
+  }
+  return response.json() as Promise<CustomPromptSettings>;
+}
