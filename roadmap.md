@@ -1,6 +1,6 @@
 # SupportDesk — Roadmap
 
-> **Status:** Updated 2026-12-14 (Phase 5 UX requirements completed; Phase 6 next)  
+> **Status:** Updated 2026-12-19 (Phase 7 pages and custom-prompt work merged; P7-06 docs sync in progress)  
 > **Inputs:** Approved `domain-discovery.md`, approved `mission.md`, approved `tech-stack.md`  
 
 > **Purpose:** Track development phases, features, dependencies, and progress for the initial simple scope.  
@@ -28,6 +28,7 @@ Completion of a roadmap item requires successful validation, human review, and i
 | 5 | Frontend UX requirements | User flows → sitemap → page information arrangement | Completed |
 | 6 | Frontend design system | shadcn baseline + palette, fonts, spacing, responsiveness | Completed |
 | 7 | Frontend implementation | React + Vite TypeScript SPA against the existing API | In progress |
+| 8 | Admin custom prompt | Company custom prompt appended to a fixed core answer prompt; admin Settings UI | Completed |
 
 Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder (§9).
 
@@ -115,16 +116,27 @@ Implement the approved sitemap against the existing API. Prefer batches that map
 
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
-| P7-01 | Scaffold React + Vite TypeScript SPA (`frontend/`) | P6-03 (or P6-01 if scaffold pulled earlier) | Completed | Vite + Tailwind + theme wired; proxy to API; build passes |
-| P7-02 | Auth shell — login, session/JWT handling, role-aware routing | P7-01, P5-04 | Completed | Login, `/auth/me` resume, role nav, sign out |
-| P7-03 | Administrator — agent management UI | P7-02 | Completed | List/add/remove via `GET/POST/DELETE /agents` |
-| P7-04 | Administrator — document management UI | P7-02 | Completed | List/upload/detail/replace/remove with status badges |
-| P7-05 | Support Agent — ask / answer UI with sources and insufficient-evidence | P7-02 | Completed | Ask page with answered + insufficient_evidence |
-| P7-06 | Frontend hardening and docs sync | P7-03, P7-04, P7-05 | In progress | `frontend/README.md` added; human review / merge remaining |
+| P7-01 | Scaffold React + Vite TypeScript SPA (`frontend/`) | P6-03 (or P6-01 if scaffold pulled earlier) | Completed | Vite + Tailwind + theme wired; proxy to API; build passes; merged to `master` |
+| P7-02 | Auth shell — login, session/JWT handling, role-aware routing | P7-01, P5-04 | Completed | Login, `/auth/me` resume, role nav, sign out; merged to `master` |
+| P7-03 | Administrator — agent management UI | P7-02 | Completed | List/add/remove via `GET/POST/DELETE /agents`; merged to `master` |
+| P7-04 | Administrator — document management UI | P7-02 | Completed | List/upload/detail/replace/remove with status badges; merged to `master` |
+| P7-05 | Support Agent — ask / answer UI with sources and insufficient-evidence | P7-02 | Completed | Ask page with answered + insufficient_evidence; merged to `master` |
+| P7-06 | Frontend hardening and docs sync | P7-03, P7-04, P7-05 | In progress | Specs approved 2026-12-19 on `feature/docs-sync`; complete only after review, merge, and post-merge validation |
 
-**Exit criteria:** Approved dashboard covers admin and agent flows from Phase 5 against the live API; role boundaries and grounding behaviour remain correct server-side.
+**Exit criteria:** Approved dashboard covers admin and agent flows from Phase 5 against the live API; role boundaries and grounding behaviour remain correct server-side. Phase 7 is not marked complete until P7-06 is merged.
 
-## 11. Explicitly later (not scheduled for initial delivery)
+## 11. Phase 8 — Admin custom prompt (post–Phase 7)
+
+Delivered after the initial dashboard. Specs: `specs/admin-config/`.
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P8-01 | Admin custom-prompt API and core+custom composition on ask | P3-05 | Completed | `GET/PUT /settings/custom-prompt`, reset; core prompt server-only; merged to `master` |
+| P8-02 | Administrator Settings UI for custom prompt | P7-02, P8-01 | Completed | `/settings`; Save and Reset; agents denied; merged to `master` |
+
+**Exit criteria:** Met — administrators can save/reset a custom prompt; asks compose the fixed core prompt with that custom text; core is not editable or returned by Settings.
+
+## 12. Explicitly later (not scheduled for initial delivery)
 
 | ID | Item | Why deferred |
 |---|---|---|
@@ -134,13 +146,14 @@ Implement the approved sitemap against the existing API. Prefer batches that map
 | LATER-04 | Full membership/departure lifecycle (invite flows, suspension, auto-departure) | Q-005 partly narrowed: admin add/remove agents is in Phase 1; richer lifecycle still later |
 | LATER-05 | Answer feedback and query history | Deferred for simple scope |
 
-## 12. Progress summary
+## 13. Progress summary
 
-- **Completed:** Phase 0–6; Phase 7 pages implemented on `feature/frontend-ux` (pending human review/merge).
-- **Next:** Human review of SPA against live API; P7-06 hardening; merge authorization.
+- **Completed:** Phases 0–6; P7-01–P7-05; Phase 8 custom-prompt API and Settings UI (all merged to `master`).
+- **In progress:** P7-06 docs sync on `feature/docs-sync` (this branch).
+- **Next:** Human review and merge of P7-06; then post-merge validation on `master` before marking Phase 7 complete.
 - **Not started:** LATER-01–LATER-05.
 
-## 13. Relationship to other documents
+## 14. Relationship to other documents
 
 - `mission.md` defines what “done” means for the product.
 - `tech-stack.md` constrains how phases are implemented (including React + Vite SPA and shadcn).

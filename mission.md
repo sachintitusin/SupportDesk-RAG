@@ -20,7 +20,7 @@ SupportDesk reduces that friction by combining document retrieval with grounded 
 
 | Role | Responsibility in the initial product |
 |---|---|
-| **Company Administrator** | Adds, replaces, and removes company documents. Any administrator may replace or remove any company document. |
+| **Company Administrator** | Adds, replaces, and removes company documents. Any administrator may replace or remove any company document. May set an optional custom prompt for answer tone and hardness. |
 | **Support Agent** | Asks questions, reviews generated answers and cited sources, and remains responsible for the customer-facing response. Does not manage documents. |
 
 There is no separate manager/team lead role in the initial product.
@@ -64,7 +64,7 @@ For the initial product, success means a support agent can:
 - Ask a customer-related question and receive either a grounded, cited answer or a clear cannot-answer outcome.
 - Review sources before using the information with a customer.
 
-Administrators and agents should be able to do this through the product dashboard once the frontend phases are complete; the backend API already supports these behaviours.
+Administrators and agents do this through the product dashboard; the backend API enforces auth, document readiness, grounding, and citations.
 
 Detailed operational metrics may be refined later without changing this mission.
 
