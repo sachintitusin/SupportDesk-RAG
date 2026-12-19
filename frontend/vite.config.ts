@@ -20,6 +20,7 @@ export default defineConfig({
       "/agents": "http://localhost:3000",
       "/documents": "http://localhost:3000",
       "/answers": "http://localhost:3000",
+      "/settings": "http://localhost:3000",
       "/health": "http://localhost:3000",
     },
   },
