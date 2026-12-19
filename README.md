@@ -12,7 +12,7 @@ SupportDesk shortens that loop: ask a question, get an answer grounded in the co
 
 | Role | What they do |
 |---|---|
-| **Company Administrator** | Adds, replaces, and removes company documents. |
+| **Company Administrator** | Adds, replaces, and removes company documents. Can set an optional custom prompt for answer tone and hardness. |
 | **Support Agent** | Asks questions and reviews generated answers with sources. Agents do not manage documents. |
 
 That’s it for the initial product—no separate manager role.
@@ -25,8 +25,9 @@ The **backend API is complete** for the initial single-company scope:
 - Document upload and processing (text extraction, chunking, embeddings)
 - Only successfully processed documents are available for search and answers
 - Agent Q&A with answers grounded in company docs, always-cited sources, and a clear “cannot answer” path when the docs don’t support a reply
+- Admin custom prompt (appended to a fixed core prompt) for tone and hardness
 
-The **frontend dashboard** is a React + Vite TypeScript SPA (`frontend/`) with the approved zinc + teal theme. UX requirements and design system are approved; page implementation is in progress on the frontend branch.
+The **frontend dashboard** is a React + Vite TypeScript SPA (`frontend/`) with the approved zinc + teal theme. Administrators use Documents, Agents, and Settings; support agents use Ask.
 
 ## How the pieces fit
 
@@ -68,4 +69,4 @@ Work is specification-driven: substantial features get a `specs/<feature>/` pack
 
 ## What’s next
 
-Finish frontend hardening/docs as needed, then review and merge. Multi-tenant isolation, finer-grained document access, and answer history remain later work. See [`roadmap.md`](roadmap.md).
+Finish P7-06 documentation sync, then review and merge. Multi-tenant isolation, finer-grained document access, and answer history remain later work. See [`roadmap.md`](roadmap.md).

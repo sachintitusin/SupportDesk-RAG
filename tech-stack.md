@@ -2,7 +2,7 @@
 
 > **Status:** Approved 2026-12-06; frontend choices approved 2026-12-13  
 > **Inputs:** Approved domain understanding, approved `mission.md` / `roadmap.md`, human confirmation of backend baseline, test runner, and frontend stack  
-> **Purpose:** Record technology choices, architecture direction, and technical constraints for the product (backend complete; frontend scheduled).
+> **Purpose:** Record technology choices, architecture direction, and technical constraints for the product (backend API and initial SPA dashboard delivered).
 
 ## 1. Current repository context
 
@@ -22,8 +22,8 @@ Local development uses PostgreSQL in Docker with the `pgvector` extension. Featu
 | Auth / identity | Email/password + JWT Bearer; admin provisions agents | **Approved** (Phase 1) | Done for initial scope | Seed/bootstrap admin; no agent self sign-up; admin add/remove agents (hard delete) |
 | LLM / embeddings / retrieval | OpenAI embeddings (`text-embedding-3-small`) + chat (`gpt-4o-mini`); PostgreSQL `pgvector` | **Approved** (Phase 3) | Done for initial scope | Embed during document processing; agent-only ask; grounding/citations/insufficient-evidence enforced in API |
 | Frontend app | React + Vite, TypeScript-only SPA (no SSR) | **Approved** (2026-12-13) | Done for initial UI | Internal dashboard; SEO / public search visibility not required |
-| UI / design system | shadcn/ui | **Approved** (2026-12-13) | Done as baseline | Theme to be finalized in roadmap Phase 6 (mono + accent + black/gray scale, fonts, spacing, responsiveness) |
-| Frontend testing | Decide at scaffold | Open | When scaffolding `frontend/` | Prefer behaviour tests that do not fight the local toolchain; may reuse or avoid Vitest depending on environment |
+| UI / design system | shadcn/ui | **Approved** (2026-12-13) | Done | Zinc + teal tokens approved in Phase 6; see `specs/frontend-design-system/` |
+| Frontend testing | Decide at scaffold | Open | Still open | No dedicated frontend test runner was introduced at scaffold; `npm run build` is the current frontend check |
 
 ### Test runner rationale (backend)
 
@@ -39,7 +39,7 @@ High-level direction only — not a detailed design:
 - **Grounding and citation** are product rules (BR-007–BR-009 / INV-004–INV-005), not optional presentation details.
 - Prefer the **simplest structure** that reliably delivers the approved workflows; do not introduce speculative multi-tenant or fine-grained-ACL frameworks early.
 - **SPA + API:** the React/Vite client calls the existing Express API with JWT Bearer tokens. No SSR and no public marketing/SEO surface for the initial dashboard.
-- **Frontend folder:** expect a top-level `frontend/` app alongside `backend/` when implementation begins.
+- **Frontend folder:** top-level `frontend/` app alongside `backend/`.
 
 ## 4. Technical constraints
 
@@ -78,7 +78,7 @@ Before substantial frontend UI implementation, requirements work follows this or
 
 | Decision | When |
 |---|---|
-| Frontend test runner / tooling detail | At `frontend/` scaffold (Phase 7) |
+| Frontend test runner / tooling detail | Still open (not chosen at scaffold) |
 
 Phase 6 design tokens are approved in `specs/frontend-design-system/requirements.md`: zinc neutrals, teal accent, emerald/amber/red status, IBM Plex Sans (free OFL), light theme only, shadcn New York.
 
