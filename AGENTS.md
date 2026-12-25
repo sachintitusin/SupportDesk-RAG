@@ -183,6 +183,9 @@ Design:
 Tasks:
 
 -   Small, ordered steps, each leaving the project in a working state.
+-   One task is at most one function or one testable behaviour, with its
+    tests. "Implement retrieval" is too large. If a function is long or
+    complex, split it into parts that can each be reviewed.
 -   Each task lists the files it touches and how to check it.
 
 Record each decision and its reason once made. The plan must respect
@@ -201,8 +204,9 @@ Defines:
 
 ### 3.4 Specification Approval
 
-Specifications must be reviewed and approved by the human developer
-before implementation begins.
+The human developer approves three things, in order, before
+implementation begins: requirements and validation; design decisions;
+the task list. See section 7.1.
 
 Do not treat an agent-generated specification as automatically approved.
 
@@ -241,7 +245,8 @@ introduced.
 
 ### 5.1 New Features
 
-Follow the Red-Green-Refactor cycle wherever practical.
+Follow the Red-Green-Refactor cycle wherever practical. Run it once per
+task in `plan.md`, writing only the current task's tests.
 
 **RED**
 

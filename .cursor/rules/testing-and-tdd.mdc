@@ -12,7 +12,7 @@ Follow the root `AGENTS.md`. Test-first development is the default for feature w
 Run this cycle once per task in `plan.md`, not once for the whole feature.
 
 1. Derive tests from approved requirements and acceptance criteria.
-2. Write the relevant tests before implementation.
+2. Write only the current task's tests, before its implementation. Do not write tests for later tasks.
 3. Run the tests and confirm they fail for the expected reason.
 4. Implement the minimum code necessary to make them pass.
 5. Run the tests again and confirm they pass.
