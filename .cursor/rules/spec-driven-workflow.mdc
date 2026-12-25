@@ -75,11 +75,11 @@ For every substantial feature or change:
 5. Ask the human to create the dedicated feature or change branch. Wait for confirmation; do not switch branches or create one without authorization.
 6. Create or update a dedicated directory under `specs/` containing:
    - `requirements.md` — problem, scope, functional and business requirements, domain rules/invariants, exclusions, assumptions, and constraints.
-   - `plan.md` — proposed design, affected components, dependencies, implementation steps, and relevant architectural considerations.
    - `validation.md` — acceptance criteria, test scenarios, edge cases, failure cases, and integration/regression checks.
+   - `plan.md` — design and task list, as defined in `AGENTS.md` section 3.2.
 7. Check the feature specification against existing requirements, approved domain decisions, invariants, architecture, and roadmap dependencies.
-8. Present the specifications for human review and obtain explicit approval before implementation.
-9. Implement using the approved specification and test-first workflow.
+8. Stop for human approval three times: requirements and validation; design decisions; task list.
+9. Implement one task at a time, test-first. After each task, explain the change and stop for approval.
 10. Validate and prepare the work for human review and merge authorization.
 
 ## Specification quality and change control

@@ -9,6 +9,8 @@ Follow the root `AGENTS.md`. Test-first development is the default for feature w
 
 ## New features: Red-Green-Refactor
 
+Run this cycle once per task in `plan.md`, not once for the whole feature.
+
 1. Derive tests from approved requirements and acceptance criteria.
 2. Write the relevant tests before implementation.
 3. Run the tests and confirm they fail for the expected reason.

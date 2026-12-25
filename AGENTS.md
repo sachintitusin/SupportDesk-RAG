@@ -165,16 +165,28 @@ Defines:
 
 ### 3.2 plan.md
 
-Defines:
+Contains a short design and a task list. Aim for about one page of
+design; go longer only for large or risky changes.
 
--   Proposed implementation approach.
--   Affected modules and components.
--   Relevant domain and architectural considerations.
--   Implementation steps.
--   Dependencies and technical considerations.
+Design:
 
-The plan must respect existing architectural boundaries and project
-conventions.
+-   Flow of a request or operation. Add a diagram only if it shows
+    something the text does not.
+-   Structural decisions. For each significant one, give 2-3 options,
+    including the simplest one with no pattern or new abstraction. State
+    which requirement each serves, its cost, and when it would be the
+    wrong choice. Recommend one and wait for the human to decide.
+-   Data changes, main interfaces, and failure cases.
+-   Files to create or change, with a one-line reason for each.
+-   Relevant dependencies and domain or architectural considerations.
+
+Tasks:
+
+-   Small, ordered steps, each leaving the project in a working state.
+-   Each task lists the files it touches and how to check it.
+
+Record each decision and its reason once made. The plan must respect
+existing architectural boundaries and project conventions.
 
 ### 3.3 validation.md
 
@@ -323,12 +335,23 @@ For every substantial feature or change:
 2.  Review relevant project documentation.
 3.  Ask the human developer to create a dedicated feature branch.
 4.  Wait for confirmation that the branch is ready.
-5.  Create or update the feature specifications.
-6.  Obtain human approval.
-7.  Write tests first.
-8.  Implement the feature.
-9.  Run validation.
-10. Prepare the implementation for human review.
+5.  Write requirements.md and ask about anything unclear.
+6.  Write validation.md, then obtain approval of both. The human may add
+    test cases.
+7.  Write the design in plan.md and wait for the human to decide the
+    open structural choices.
+8.  Add the task list to plan.md and obtain approval.
+9.  Implement **one task at a time**: write its tests, confirm they fail,
+    implement, run tests. Then explain what changed, why, and what could
+    break, and **stop** until the human approves the next task.
+10. Run the full validation.
+11. Prepare the implementation for human review.
+
+If the design turns out to be wrong, stop, explain, and propose a change
+to the plan before continuing.
+
+Small fixes do not need this sequence: say what will change, then follow
+the bug-fix steps in section 5.2.
 
 Do not silently switch branches or begin substantial implementation on
 the main branch.
