@@ -312,10 +312,12 @@ describe("BM25 score completion", () => {
     });
 
     const original = appPrisma.$queryRawUnsafe.bind(appPrisma);
-    let calls = 0;
-    appPrisma.$queryRawUnsafe = ((...args: Parameters<typeof original>) => {
-      calls += 1;
-      return original(...args);
+    let scoringCalls = 0;
+    appPrisma.$queryRawUnsafe = ((sql: string, ...args: unknown[]) => {
+      if (typeof sql === "string" && sql.includes("pdb.score") && sql.includes("ANY")) {
+        scoringCalls += 1;
+      }
+      return original(sql, ...args);
     }) as typeof appPrisma.$queryRawUnsafe;
 
     try {
@@ -324,7 +326,7 @@ describe("BM25 score completion", () => {
         "BATCHBM25TOKEN",
       );
 
-      assert.equal(calls, 1);
+      assert.equal(scoringCalls, 1);
       assert.equal(completed.get(first.chunkId)?.bm25Matched, true);
       assert.equal(completed.get(second.chunkId)?.bm25Matched, true);
     } finally {

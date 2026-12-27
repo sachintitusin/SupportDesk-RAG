@@ -3,7 +3,11 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { DocumentStatus } from "@prisma/client";
-import { retrieveBm25Candidates } from "../src/answers/lexicalRetrieval.js";
+import {
+  LexicalSearchError,
+  retrieveBm25Candidates,
+} from "../src/answers/lexicalRetrieval.js";
+import { prisma as appPrisma } from "../src/prisma.js";
 import { ADMIN_EMAIL, prisma, resetDatabase, seedAdministrator } from "./helpers.js";
 
 async function adminId(): Promise<string> {
@@ -126,5 +130,75 @@ describe("BM25 lexical retrieval", () => {
     );
     assert.match(source, /\|\|\|/);
     assert.equal(/pdb\.parse\s*\(/.test(source), false);
+  });
+
+  it("fails clearly when pg_search is missing and does not run an unfiltered chunk search", async () => {
+    await seedChunk({
+      filename: "ready.txt",
+      status: DocumentStatus.READY,
+      content: "READYFAILTOKEN should not be returned from unfiltered search.",
+    });
+
+    const original = appPrisma.$queryRawUnsafe.bind(appPrisma);
+    const seenSql: string[] = [];
+    appPrisma.$queryRawUnsafe = (async (sql: string, ...args: unknown[]) => {
+      seenSql.push(sql);
+      if (sql.includes("pg_extension") && sql.includes("pg_search")) {
+        return [{ available: false }];
+      }
+      return original(sql, ...args);
+    }) as typeof appPrisma.$queryRawUnsafe;
+
+    try {
+      await assert.rejects(
+        () => retrieveBm25Candidates("READYFAILTOKEN"),
+        (error: unknown) => {
+          assert.equal(error instanceof LexicalSearchError, true);
+          assert.match(String((error as Error).message), /pg_search/i);
+          return true;
+        },
+      );
+      assert.equal(
+        seenSql.some((sql) => sql.includes('FROM "DocumentChunk"') && !sql.includes("|||")),
+        false,
+      );
+    } finally {
+      appPrisma.$queryRawUnsafe = original;
+    }
+  });
+
+  it("fails clearly when the BM25 index is missing and does not run an unfiltered chunk search", async () => {
+    await seedChunk({
+      filename: "ready.txt",
+      status: DocumentStatus.READY,
+      content: "INDEXFAILTOKEN should not be returned from unfiltered search.",
+    });
+
+    const original = appPrisma.$queryRawUnsafe.bind(appPrisma);
+    const seenSql: string[] = [];
+    appPrisma.$queryRawUnsafe = (async (sql: string, ...args: unknown[]) => {
+      seenSql.push(sql);
+      if (sql.includes("DocumentChunk_paradedb_idx")) {
+        return [{ available: false }];
+      }
+      return original(sql, ...args);
+    }) as typeof appPrisma.$queryRawUnsafe;
+
+    try {
+      await assert.rejects(
+        () => retrieveBm25Candidates("INDEXFAILTOKEN"),
+        (error: unknown) => {
+          assert.equal(error instanceof LexicalSearchError, true);
+          assert.match(String((error as Error).message), /BM25 index/i);
+          return true;
+        },
+      );
+      assert.equal(
+        seenSql.some((sql) => sql.includes('FROM "DocumentChunk"') && !sql.includes("|||")),
+        false,
+      );
+    } finally {
+      appPrisma.$queryRawUnsafe = original;
+    }
   });
 });

@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import { DocumentStatus } from "@prisma/client";
-import { retrieveBm25Candidates } from "../src/answers/lexicalRetrieval.js";
+import {
+  LexicalSearchError,
+  retrieveBm25Candidates,
+} from "../src/answers/lexicalRetrieval.js";
+import { prisma as appPrisma } from "../src/prisma.js";
 import {
   retrieveHybridChunks,
   retrieveReadyChunks,
@@ -210,5 +214,37 @@ describe("hybrid retrieval orchestration", () => {
       deterministicEmbed("quantum payroll encryption"),
     );
     assert.deepEqual(current, []);
+  });
+
+  it("fails clearly when lexical infrastructure is missing and does not fall back to semantic-only retrieval", async () => {
+    await seedEmbeddedChunk({
+      filename: "ready.txt",
+      content: "Hybrid fallback must not return this READY chunk.",
+    });
+
+    const original = appPrisma.$queryRawUnsafe.bind(appPrisma);
+    appPrisma.$queryRawUnsafe = (async (sql: string, ...args: unknown[]) => {
+      if (sql.includes("pg_extension") && sql.includes("pg_search")) {
+        return [{ available: false }];
+      }
+      return original(sql, ...args);
+    }) as typeof appPrisma.$queryRawUnsafe;
+
+    try {
+      await assert.rejects(
+        () =>
+          retrieveHybridChunks(
+            "Hybrid fallback must not return this READY chunk.",
+            deterministicEmbed("Hybrid fallback must not return this READY chunk."),
+          ),
+        (error: unknown) => {
+          assert.equal(error instanceof LexicalSearchError, true);
+          assert.match(String((error as Error).message), /pg_search/i);
+          return true;
+        },
+      );
+    } finally {
+      appPrisma.$queryRawUnsafe = original;
+    }
   });
 });

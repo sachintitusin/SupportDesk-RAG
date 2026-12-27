@@ -1,5 +1,6 @@
 import { formatVectorLiteral } from "../llm/vectorLiteral.js";
 import { prisma } from "../prisma.js";
+import { ensureLexicalSearchReady } from "./lexicalRetrieval.js";
 
 // Fill cosine similarity for the given chunk IDs only. Do not search the whole corpus.
 export async function completeCosineScores(
@@ -59,6 +60,8 @@ export async function completeBm25Scores(
   if (chunkIds.length === 0) {
     return scores;
   }
+
+  await ensureLexicalSearchReady();
 
   const rows = await prisma.$queryRawUnsafe<
     Array<{ chunkId: string; bm25Score: number }>

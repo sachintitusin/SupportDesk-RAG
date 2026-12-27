@@ -2,7 +2,10 @@ import { formatVectorLiteral } from "../llm/vectorLiteral.js";
 import { prisma } from "../prisma.js";
 import { config } from "../config.js";
 import { isUsableEvidence } from "./evidence.js";
-import { retrieveBm25Candidates } from "./lexicalRetrieval.js";
+import {
+  ensureLexicalSearchReady,
+  retrieveBm25Candidates,
+} from "./lexicalRetrieval.js";
 import { fuseWithRrf } from "./rrf.js";
 import {
   completeBm25Scores,
@@ -76,6 +79,8 @@ export async function retrieveHybridChunks(
   queryEmbedding: number[],
   options: HybridRetrievalOptions = {},
 ): Promise<HybridRetrievedChunk[]> {
+  await ensureLexicalSearchReady();
+
   const bm25Candidates = await retrieveBm25Candidates(question);
   const semanticCandidates = await retrieveSemanticCandidates(queryEmbedding);
   const fused = fuseWithRrf(bm25Candidates, semanticCandidates, {
