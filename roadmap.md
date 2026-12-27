@@ -29,8 +29,9 @@ Completion of a roadmap item requires successful validation, human review, and i
 | 6 | Frontend design system | shadcn baseline + palette, fonts, spacing, responsiveness | Completed |
 | 7 | Frontend implementation | React + Vite TypeScript SPA against the existing API | In progress |
 | 8 | Admin custom prompt | Company custom prompt appended to a fixed core answer prompt; admin Settings UI | Completed |
+| 9 | Hybrid retrieval | BM25 lexical search + current semantic search + RRF, with dual-floor evidence | In progress |
 
-Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder (§9).
+Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder (§13).
 
 ## 3. Phase 0 — Project foundation
 
@@ -136,7 +137,17 @@ Delivered after the initial dashboard. Specs: `specs/admin-config/`.
 
 **Exit criteria:** Met — administrators can save/reset a custom prompt; asks compose the fixed core prompt with that custom text; core is not editable or returned by Settings.
 
-## 12. Explicitly later (not scheduled for initial delivery)
+## 12. Phase 9 — Hybrid retrieval (post–Phase 8)
+
+Add BM25 lexical retrieval beside the current `pgvector` semantic search and fuse the ranked lists with RRF. Specs: `specs/hybrid-search/`.
+
+| ID | Item | Depends on | Status | Notes |
+|---|---|---|---|---|
+| P9-01 | Hybrid retrieval: ParadeDB BM25, current semantic search, and RRF | P3-02, P8-01 | In progress | Requirements and validation approved 2026-12-26. Design and task list approved 2026-12-27. Task 2 complete, awaiting review. Migration authored, not applied. Numeric BM25 floor deferred until judged evaluation. Complete only after validation, human review, and merge |
+
+**Exit criteria:** Ask uses the approved hybrid retrieval path; READY-only, citations, and insufficient-evidence rules remain intact; existing Ask UI and `POST /answers` response shape stay unchanged.
+
+## 13. Explicitly later (not scheduled for initial delivery)
 
 | ID | Item | Why deferred |
 |---|---|---|
@@ -146,14 +157,14 @@ Delivered after the initial dashboard. Specs: `specs/admin-config/`.
 | LATER-04 | Full membership/departure lifecycle (invite flows, suspension, auto-departure) | Q-005 partly narrowed: admin add/remove agents is in Phase 1; richer lifecycle still later |
 | LATER-05 | Answer feedback and query history | Deferred for simple scope |
 
-## 13. Progress summary
+## 14. Progress summary
 
 - **Completed:** Phases 0–6; P7-01–P7-05; Phase 8 custom-prompt API and Settings UI (all merged to `master`).
-- **In progress:** P7-06 docs sync on `feature/docs-sync` (this branch).
-- **Next:** Human review and merge of P7-06; then post-merge validation on `master` before marking Phase 7 complete.
+- **In progress:** P7-06 docs sync on `feature/docs-sync` (this branch); P9-01 hybrid-retrieval specs on `feature/hybrid-search`.
+- **Next:** Human approval of `specs/hybrid-search/` requirements and validation. P7-06 still needs human review, merge, and post-merge validation before Phase 7 is marked complete.
 - **Not started:** LATER-01–LATER-05.
 
-## 14. Relationship to other documents
+## 15. Relationship to other documents
 
 - `mission.md` defines what “done” means for the product.
 - `tech-stack.md` constrains how phases are implemented (including React + Vite SPA and shadcn).
