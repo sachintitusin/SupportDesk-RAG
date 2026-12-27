@@ -1,10 +1,10 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Plan
 
-> **Status:** Task 12 complete 2026-12-27 — awaiting review  
+> **Status:** Task 13 complete 2026-12-27 — awaiting review  
 > **Depends on:** Approved `requirements.md` and `validation.md` (2026-12-26)  
 > **Branch:** `feature/hybrid-search`
 
-Design decisions and the §10 task list are approved. Tasks 1–11 were approved. Task 12 is complete and awaiting review. Tasks 13–17 have not started.
+Design decisions and the §10 task list are approved. Tasks 1–12 were approved. Task 13 is complete and awaiting review. Tasks 14–17 have not started.
 
 ## 1. Ask flow
 
@@ -368,4 +368,6 @@ Task 10 was approved 2026-12-27.
 
 Task 11 was approved 2026-12-27.
 
-Task 12 is complete and awaiting review. Existing `READY` chunks remain lexically searchable after BM25 indexing without regenerating stored embeddings. Ask still uses the current `retrieveReadyChunks` path. Do not start Task 13 until this review is approved.
+Task 12 was approved 2026-12-27.
+
+Task 13 is complete and awaiting review. Real document replace and delete flows drop old lexical hits; replacement text becomes BM25-retrievable once the document is `READY`. Ask still uses the current `retrieveReadyChunks` path. Do not start Task 14 until this review is approved.

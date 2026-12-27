@@ -3,12 +3,21 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { DocumentStatus } from "@prisma/client";
+import request from "supertest";
+import { createApp } from "../src/app.js";
 import {
   LexicalSearchError,
   retrieveBm25Candidates,
 } from "../src/answers/lexicalRetrieval.js";
 import { prisma as appPrisma } from "../src/prisma.js";
-import { ADMIN_EMAIL, prisma, resetDatabase, seedAdministrator } from "./helpers.js";
+import {
+  ADMIN_EMAIL,
+  ADMIN_PASSWORD,
+  loginAs,
+  prisma,
+  resetDatabase,
+  seedAdministrator,
+} from "./helpers.js";
 
 async function adminId(): Promise<string> {
   const admin = await prisma.user.findFirstOrThrow({
@@ -236,5 +245,76 @@ describe("BM25 lexical retrieval", () => {
     } finally {
       appPrisma.$queryRawUnsafe = original;
     }
+  });
+
+  it("TS-010: after a real replace, old READY text is not lexically retrievable and new READY text is", async () => {
+    const app = createApp();
+    const token = await loginAs(app, ADMIN_EMAIL, ADMIN_PASSWORD);
+
+    const created = await request(app)
+      .post("/documents")
+      .set("Authorization", `Bearer ${token}`)
+      .attach(
+        "file",
+        Buffer.from("Original policy token OLDREPLACE13X must not survive replace."),
+        "original-replace.txt",
+      );
+    assert.equal(created.status, 201);
+    assert.equal(created.body.document.status, "READY");
+
+    const before = await retrieveBm25Candidates("OLDREPLACE13X");
+    assert.equal(
+      before.some((row) => row.documentId === created.body.document.id),
+      true,
+    );
+
+    const replaced = await request(app)
+      .put(`/documents/${created.body.document.id}`)
+      .set("Authorization", `Bearer ${token}`)
+      .attach(
+        "file",
+        Buffer.from("Replacement policy token NEWREPLACE13X is now READY."),
+        "replacement.txt",
+      );
+    assert.equal(replaced.status, 200);
+    assert.equal(replaced.body.document.status, "READY");
+
+    const oldHits = await retrieveBm25Candidates("OLDREPLACE13X");
+    const newHits = await retrieveBm25Candidates("NEWREPLACE13X");
+    assert.deepEqual(oldHits, []);
+    assert.equal(
+      newHits.some((row) => row.documentId === created.body.document.id),
+      true,
+    );
+  });
+
+  it("TS-011: after a real delete, the deleted document is no longer lexically retrievable", async () => {
+    const app = createApp();
+    const token = await loginAs(app, ADMIN_EMAIL, ADMIN_PASSWORD);
+
+    const created = await request(app)
+      .post("/documents")
+      .set("Authorization", `Bearer ${token}`)
+      .attach(
+        "file",
+        Buffer.from("Deleted policy token DELETE13X must leave the lexical index."),
+        "delete-me.txt",
+      );
+    assert.equal(created.status, 201);
+    assert.equal(created.body.document.status, "READY");
+
+    const before = await retrieveBm25Candidates("DELETE13X");
+    assert.equal(
+      before.some((row) => row.documentId === created.body.document.id),
+      true,
+    );
+
+    const deleted = await request(app)
+      .delete(`/documents/${created.body.document.id}`)
+      .set("Authorization", `Bearer ${token}`);
+    assert.equal(deleted.status, 204);
+
+    const after = await retrieveBm25Candidates("DELETE13X");
+    assert.deepEqual(after, []);
   });
 });
