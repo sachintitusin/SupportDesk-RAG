@@ -4,7 +4,7 @@ React + Vite TypeScript SPA dashboard (no SSR). Uses shadcn-style components, zi
 
 ## Setup
 
-```powershell
+```bash
 cd frontend
 npm install
 npm run dev
