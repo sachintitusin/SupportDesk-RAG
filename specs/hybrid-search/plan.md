@@ -1,10 +1,10 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Plan
 
-> **Status:** Task 9 complete 2026-12-27 — awaiting review  
+> **Status:** Task 10 complete 2026-12-27 — awaiting review  
 > **Depends on:** Approved `requirements.md` and `validation.md` (2026-12-26)  
 > **Branch:** `feature/hybrid-search`
 
-Design decisions and the §10 task list are approved. Tasks 1–8 were approved. Task 9 is complete and awaiting review. Tasks 10–17 have not started.
+Design decisions and the §10 task list are approved. Tasks 1–9 were approved. Task 10 is complete and awaiting review. Tasks 11–17 have not started.
 
 ## 1. Ask flow
 
@@ -362,4 +362,6 @@ Task 7 was approved 2026-12-27.
 
 Task 8 was approved 2026-12-27.
 
-Task 9 is complete and awaiting review. Missing BM25 scores are completed for requested chunk IDs with the restricted `|||` query. A non-match is `bm25Matched = false` and `bm25Score = null`. Ask still uses the current `retrieveReadyChunks` path. Do not start Task 10 until this review is approved.
+Task 9 was approved 2026-12-27.
+
+Task 10 is complete and awaiting review. `retrieveHybridChunks` runs 20+20 retrieval, RRF, score completion, dual-floor filtering, and keeps at most five eligible chunks. Ask still uses the current `retrieveReadyChunks` path. Do not start Task 11 until this review is approved.
