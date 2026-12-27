@@ -1,10 +1,10 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Plan
 
-> **Status:** Task 6 complete 2026-12-27 — awaiting review  
+> **Status:** Task 7 complete 2026-12-27 — awaiting review  
 > **Depends on:** Approved `requirements.md` and `validation.md` (2026-12-26)  
 > **Branch:** `feature/hybrid-search`
 
-Design decisions and the §10 task list are approved. Tasks 1–5 were approved. Task 6 is complete and awaiting review. Tasks 7–17 have not started.
+Design decisions and the §10 task list are approved. Tasks 1–6 were approved. Task 7 is complete and awaiting review. Tasks 8–17 have not started.
 
 ## 1. Ask flow
 
@@ -356,4 +356,6 @@ Task 4 was approved 2026-12-27.
 
 Task 5 was approved 2026-12-27.
 
-Task 6 is complete and awaiting review. BM25 retrieval returns up to 20 READY candidates with `content ||| question`, without `pdb.parse`. Ask still uses the current semantic retrieval path. Do not start Task 7 until this review is approved.
+Task 6 was approved 2026-12-27.
+
+Task 7 is complete and awaiting review. Semantic retrieval returns up to 20 READY cosine candidates and does not apply `RETRIEVAL_MIN_SIMILARITY`. Ask still uses the current `retrieveReadyChunks` path. Do not start Task 8 until this review is approved.
