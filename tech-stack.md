@@ -8,7 +8,7 @@
 
 The repository holds specification-driven project documentation, a working `backend/` Express API (auth/roles, document processing with embeddings, and grounded agent answers), and a `frontend/` React + Vite TypeScript SPA dashboard.
 
-Local development uses PostgreSQL in Docker with the `pgvector` extension. Feature work continues under `specs/` with dedicated branches. Commits and remote pushes are owned by the human developer (batch-wise as preferred).
+Local development uses PostgreSQL 16 in Docker from pinned `paradedb/paradedb:0.28.4-pg16`, which provides `pgvector` and ParadeDB `pg_search`. Feature work continues under `specs/` with dedicated branches. Commits and remote pushes are owned by the human developer (batch-wise as preferred).
 
 ## 2. Approved technology choices
 
@@ -16,11 +16,11 @@ Local development uses PostgreSQL in Docker with the `pgvector` extension. Featu
 |---|---|---|---|---|
 | Language | TypeScript | **Approved** | Done | Backend and frontend |
 | Backend runtime / API | Node.js + Express | **Approved** | Done | HTTP API consumed by the SPA |
-| Persistence | PostgreSQL | **Approved** | Done | Docker for local development |
+| Persistence | PostgreSQL 16 via `paradedb/paradedb:0.28.4-pg16` | **Approved** | Done | Docker for local development; image includes `pgvector` and ParadeDB `pg_search` |
 | Data access | Prisma | **Approved** | Done | ORM / migrations; document and chunk concepts |
 | Backend testing | Node.js test runner (`node:test`) + tsx + Supertest | **Approved** (adjusted) | Done | Originally Vitest; switched because Windows Application Control blocked Rollup’s native binary on this machine. Supertest remains for HTTP API tests. |
 | Auth / identity | Email/password + JWT Bearer; admin provisions agents | **Approved** (Phase 1) | Done for initial scope | Seed/bootstrap admin; no agent self sign-up; admin add/remove agents (hard delete) |
-| LLM / embeddings / retrieval | OpenAI embeddings (`text-embedding-3-small`) + chat (`gpt-4o-mini`); PostgreSQL `pgvector` | **Approved** (Phase 3) | Done for initial scope | Embed during document processing; agent-only ask; grounding/citations/insufficient-evidence enforced in API |
+| LLM / embeddings / retrieval | OpenAI embeddings (`text-embedding-3-small`) + chat (`gpt-4o-mini`); `pgvector` cosine search plus ParadeDB BM25, fused with RRF | **Approved** (Phase 3 baseline; P9-01 hybrid retrieval) | Done for current Ask path | Embed during document processing; agent-only ask; grounding/citations/insufficient-evidence enforced in API. Lexical index is `DocumentChunk (id, content)` with default `unicode_words`. Production BM25 floor remains unset until judged evaluation (Q-H10). |
 | Frontend app | React + Vite, TypeScript-only SPA (no SSR) | **Approved** (2026-12-13) | Done for initial UI | Internal dashboard; SEO / public search visibility not required |
 | UI / design system | shadcn/ui | **Approved** (2026-12-13) | Done | Zinc + teal tokens approved in Phase 6; see `specs/frontend-design-system/` |
 | Frontend testing | Decide at scaffold | Open | Still open | No dedicated frontend test runner was introduced at scaffold; `npm run build` is the current frontend check |
@@ -85,6 +85,8 @@ Phase 6 design tokens are approved in `specs/frontend-design-system/requirements
 Auth for the initial scope is approved: email/password, JWT Bearer tokens, administrator bootstrap/seed, administrator add/remove of Support Agents.
 
 LLM / embeddings / retrieval for the initial scope is approved (Phase 3): OpenAI embeddings + chat, `pgvector` similarity search, embeddings required before document `READY`.
+
+P9-01 hybrid retrieval is implemented on `feature/hybrid-search` and is not complete until validation, human review, and merge. Ask retrieves up to 20 BM25 candidates and 20 cosine candidates, fuses them with RRF (`k` = 60, equal weights), applies the dual-floor evidence rule, and sends at most 5 eligible chunks to the LLM. Defaults are configurable. `RETRIEVAL_MIN_BM25` stays unset until Q-H10 records an evaluated production floor. The human applies the hybrid-search migration (TECH-007).
 
 Frontend app and design-system baseline are approved (2026-12-13): React + Vite TypeScript SPA, shadcn/ui.
 

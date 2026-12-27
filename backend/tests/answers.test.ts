@@ -4,6 +4,7 @@ import { DocumentStatus, Role } from "@prisma/client";
 import bcrypt from "bcrypt";
 import request from "supertest";
 import { createApp } from "../src/app.js";
+import { retrieveReadyChunks } from "../src/answers/retrieval.js";
 import { formatVectorLiteral } from "../src/llm/vectorLiteral.js";
 import { deterministicEmbed } from "./deterministicEmbed.js";
 import {
@@ -98,7 +99,7 @@ describe("agent answers", () => {
     assert.ok(Array.isArray(response.body.sources));
   });
 
-  it("does not cite PROCESSING or FAILED documents", async () => {
+  it("TS-003: does not cite PROCESSING or FAILED documents", async () => {
     const adminTok = await adminToken();
     const created = await request(app)
       .post("/documents")
@@ -138,7 +139,7 @@ describe("agent answers", () => {
     }
   });
 
-  it("forbids administrators from the ask route", async () => {
+  it("TS-004: forbids administrators from the ask route", async () => {
     const token = await adminToken();
     const response = await request(app)
       .post("/answers")
@@ -148,7 +149,7 @@ describe("agent answers", () => {
     assert.equal(response.status, 403);
   });
 
-  it("rejects unauthenticated ask requests", async () => {
+  it("TS-005: rejects unauthenticated ask requests", async () => {
     const response = await request(app)
       .post("/answers")
       .send({ question: "What is the refund policy?" });
@@ -156,7 +157,7 @@ describe("agent answers", () => {
     assert.equal(response.status, 401);
   });
 
-  it("rejects empty or whitespace questions", async () => {
+  it("TS-006: rejects empty or whitespace questions", async () => {
     const token = await agentToken();
 
     const empty = await request(app)
@@ -271,10 +272,15 @@ describe("agent answers", () => {
   });
 
   it("cites a READY exact-token chunk that hybrid retrieval keeps even when it is outside the current cosine top 5", async () => {
+    const question = "POLSWITCH14X refund policy";
+
+    // Cosine rank comes from embedText. BM25 still searches chunk content.
+    // Decoys match the question embedding, but they do not contain the exact token.
     for (let index = 0; index < 5; index += 1) {
       await seedReadyChunk({
         filename: `decoy-${index}.txt`,
-        content: `refund policy refund policy refund policy notes ${index}`,
+        content: `Cafeteria lunch menu notes ${index}.`,
+        embedText: question,
       });
     }
     const target = await seedReadyChunk({
@@ -282,11 +288,17 @@ describe("agent answers", () => {
       content: "POLSWITCH14X identifies the refund exception.",
     });
 
+    const cosineTop5 = await retrieveReadyChunks(deterministicEmbed(question));
+    assert.equal(
+      cosineTop5.some((row) => row.documentId === target.documentId),
+      false,
+    );
+
     const token = await agentToken();
     const response = await request(app)
       .post("/answers")
       .set("Authorization", `Bearer ${token}`)
-      .send({ question: "POLSWITCH14X refund policy" });
+      .send({ question });
 
     assert.equal(response.status, 200);
     assert.equal(response.body.status, "answered");
@@ -298,5 +310,94 @@ describe("agent answers", () => {
     );
     assert.equal("similarity" in (response.body.sources[0] ?? {}), false);
     assert.equal("bm25Score" in response.body, false);
+  });
+
+  it("TS-012: successful answer sources reference only READY document ids", async () => {
+    const ready = await seedReadyChunk({
+      filename: "ready-policy.txt",
+      content: "Refunds are available within 30 days of purchase.",
+    });
+    await prisma.document.create({
+      data: {
+        originalFilename: "failed-policy.txt",
+        contentType: "text/plain",
+        sizeBytes: 40,
+        status: DocumentStatus.FAILED,
+        failureReason: "Processing failed",
+        uploadedById: (
+          await prisma.user.findFirstOrThrow({ where: { email: ADMIN_EMAIL } })
+        ).id,
+        chunks: {
+          create: [
+            {
+              index: 0,
+              content: "Failed refund details must not be cited.",
+            },
+          ],
+        },
+      },
+    });
+
+    const token = await agentToken();
+    const response = await request(app)
+      .post("/answers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ question: "What are the refunds available?" });
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.status, "answered");
+    assert.ok(response.body.sources.length >= 1);
+
+    const sourceIds = response.body.sources.map(
+      (source: { documentId: string }) => source.documentId,
+    );
+    const readyDocuments = await prisma.document.findMany({
+      where: { id: { in: sourceIds }, status: DocumentStatus.READY },
+      select: { id: true },
+    });
+    assert.deepEqual(
+      readyDocuments.map((document) => document.id).sort(),
+      [...sourceIds].sort(),
+    );
+    assert.equal(sourceIds.includes(ready.documentId), true);
+  });
+
+  it("TS-014: ask responses do not include score, password, or API key fields", async () => {
+    await seedReadyChunk({
+      filename: "policy.txt",
+      content: "Refunds are available within 30 days of purchase.",
+    });
+
+    const token = await agentToken();
+    const answered = await request(app)
+      .post("/answers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ question: "What are the refunds available?" });
+    const insufficient = await request(app)
+      .post("/answers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ question: "quantum payroll encryption" });
+
+    assert.equal(answered.status, 200);
+    assert.equal(answered.body.status, "answered");
+    assert.equal(insufficient.status, 200);
+    assert.equal(insufficient.body.status, "insufficient_evidence");
+
+    for (const body of [answered.body, insufficient.body]) {
+      const serialized = JSON.stringify(body);
+      assert.equal("similarity" in body, false);
+      assert.equal("bm25Score" in body, false);
+      assert.equal("rrfScore" in body, false);
+      assert.equal("bm25Matched" in body, false);
+      assert.equal("passwordHash" in body, false);
+      assert.equal("apiKey" in body, false);
+      assert.equal(serialized.includes("sk-"), false);
+      for (const source of body.sources ?? []) {
+        assert.equal("similarity" in source, false);
+        assert.equal("bm25Score" in source, false);
+        assert.equal("rrfScore" in source, false);
+        assert.equal("bm25Matched" in source, false);
+      }
+    }
   });
 });

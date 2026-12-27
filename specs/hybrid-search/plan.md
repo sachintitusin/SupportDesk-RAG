@@ -1,10 +1,10 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Plan
 
-> **Status:** Task 14 complete 2026-12-27 — awaiting review  
+> **Status:** Task 17 complete 2026-12-27 — awaiting review  
 > **Depends on:** Approved `requirements.md` and `validation.md` (2026-12-26)  
 > **Branch:** `feature/hybrid-search`
 
-Design decisions and the §10 task list are approved. Tasks 1–13 were approved. Task 14 is complete and awaiting review. Tasks 15–17 have not started.
+Design decisions and the §10 task list are approved. Tasks 1–16 were approved. Task 17 is complete and awaiting review.
 
 ## 1. Ask flow
 
@@ -372,4 +372,10 @@ Task 12 was approved 2026-12-27.
 
 Task 13 was approved 2026-12-27.
 
-Task 14 is complete and awaiting review. Ask now uses `retrieveHybridChunks` and skips the LLM when no chunk is eligible. The `POST /answers` response shape is unchanged. Do not start Task 15 until this review is approved.
+Task 14 was approved 2026-12-27.
+
+Task 15 was approved 2026-12-27. After the hybrid Ask switch, authorization, validation, READY-only sources, and no score fields still hold.
+
+Task 16 was approved 2026-12-27. `npm test` in `backend/` passed twice: 110 tests, 110 pass, 0 fail.
+
+Task 17 is complete and awaiting review. `backend/README.md` and `tech-stack.md` now record the pinned ParadeDB image, hybrid-search migration, and retrieval settings. P9-01 stays incomplete until validation, human review, and merge.
