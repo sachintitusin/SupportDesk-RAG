@@ -132,6 +132,42 @@ describe("BM25 lexical retrieval", () => {
     assert.equal(/pdb\.parse\s*\(/.test(source), false);
   });
 
+  it("finds existing READY chunks by BM25 when their embeddings were created earlier and have not been regenerated", async () => {
+    const seeded = await seedChunk({
+      filename: "already-ready.txt",
+      status: DocumentStatus.READY,
+      content: "The existingready photocopy token is searchable without re-embedding.",
+    });
+
+    await prisma.$executeRawUnsafe(
+      `UPDATE "DocumentChunk" SET embedding = $1::vector WHERE id = $2`,
+      `[${Array.from({ length: 1536 }, () => "0.01").join(",")}]`,
+      seeded.chunkId,
+    );
+
+    const before = await prisma.$queryRawUnsafe<Array<{ embedding: string }>>(
+      `SELECT embedding::text AS embedding
+       FROM "DocumentChunk"
+       WHERE id = $1`,
+      seeded.chunkId,
+    );
+
+    const candidates = await retrieveBm25Candidates("existingready photocopy");
+    const after = await prisma.$queryRawUnsafe<Array<{ embedding: string }>>(
+      `SELECT embedding::text AS embedding
+       FROM "DocumentChunk"
+       WHERE id = $1`,
+      seeded.chunkId,
+    );
+
+    assert.equal(typeof before[0]?.embedding, "string");
+    assert.equal(
+      candidates.some((candidate) => candidate.chunkId === seeded.chunkId),
+      true,
+    );
+    assert.equal(before[0]?.embedding, after[0]?.embedding);
+  });
+
   it("fails clearly when pg_search is missing and does not run an unfiltered chunk search", async () => {
     await seedChunk({
       filename: "ready.txt",

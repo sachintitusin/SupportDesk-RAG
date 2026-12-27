@@ -1,10 +1,10 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Plan
 
-> **Status:** Task 11 complete 2026-12-27 — awaiting review  
+> **Status:** Task 12 complete 2026-12-27 — awaiting review  
 > **Depends on:** Approved `requirements.md` and `validation.md` (2026-12-26)  
 > **Branch:** `feature/hybrid-search`
 
-Design decisions and the §10 task list are approved. Tasks 1–10 were approved. Task 11 is complete and awaiting review. Tasks 12–17 have not started.
+Design decisions and the §10 task list are approved. Tasks 1–11 were approved. Task 12 is complete and awaiting review. Tasks 13–17 have not started.
 
 ## 1. Ask flow
 
@@ -366,4 +366,6 @@ Task 9 was approved 2026-12-27.
 
 Task 10 was approved 2026-12-27.
 
-Task 11 is complete and awaiting review. Missing `pg_search` or the BM25 index raises `LexicalSearchError` and does not fall back to unfiltered or semantic-only search. Ask still uses the current `retrieveReadyChunks` path. Do not start Task 12 until this review is approved.
+Task 11 was approved 2026-12-27.
+
+Task 12 is complete and awaiting review. Existing `READY` chunks remain lexically searchable after BM25 indexing without regenerating stored embeddings. Ask still uses the current `retrieveReadyChunks` path. Do not start Task 13 until this review is approved.
