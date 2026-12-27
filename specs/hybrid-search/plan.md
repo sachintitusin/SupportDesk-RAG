@@ -1,10 +1,10 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Plan
 
-> **Status:** Task 5 complete 2026-12-27 — awaiting review  
+> **Status:** Task 6 complete 2026-12-27 — awaiting review  
 > **Depends on:** Approved `requirements.md` and `validation.md` (2026-12-26)  
 > **Branch:** `feature/hybrid-search`
 
-Design decisions and the §10 task list are approved. Tasks 1–4 were approved. Task 5 is complete and awaiting review. Tasks 6–17 have not started.
+Design decisions and the §10 task list are approved. Tasks 1–5 were approved. Task 6 is complete and awaiting review. Tasks 7–17 have not started.
 
 ## 1. Ask flow
 
@@ -354,4 +354,6 @@ Task 3 was approved 2026-12-27.
 
 Task 4 was approved 2026-12-27.
 
-Task 5 is complete and awaiting review. Dual-floor eligibility uses cosine similarity plus `bm25Matched` / `bm25Score`. An unset BM25 floor cannot qualify a chunk. A missing BM25 match never passes the BM25 floor. Ask still uses the current semantic retrieval path. Do not start Task 6 until this review is approved.
+Task 5 was approved 2026-12-27.
+
+Task 6 is complete and awaiting review. BM25 retrieval returns up to 20 READY candidates with `content ||| question`, without `pdb.parse`. Ask still uses the current semantic retrieval path. Do not start Task 7 until this review is approved.
