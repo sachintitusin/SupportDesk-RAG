@@ -1,6 +1,6 @@
 # SupportDesk — Roadmap
 
-> **Status:** Updated 2026-12-19 (Phase 7 pages and custom-prompt work merged; P7-06 docs sync in progress)  
+> **Status:** Updated 2026-12-27 (P9-01 hybrid retrieval merged; P7-06 docs sync in progress)  
 > **Inputs:** Approved `domain-discovery.md`, approved `mission.md`, approved `tech-stack.md`  
 
 > **Purpose:** Track development phases, features, dependencies, and progress for the initial simple scope.  
@@ -29,7 +29,7 @@ Completion of a roadmap item requires successful validation, human review, and i
 | 6 | Frontend design system | shadcn baseline + palette, fonts, spacing, responsiveness | Completed |
 | 7 | Frontend implementation | React + Vite TypeScript SPA against the existing API | In progress |
 | 8 | Admin custom prompt | Company custom prompt appended to a fixed core answer prompt; admin Settings UI | Completed |
-| 9 | Hybrid retrieval | BM25 lexical search + current semantic search + RRF, with dual-floor evidence | In progress |
+| 9 | Hybrid retrieval | BM25 lexical search + current semantic search + RRF, with dual-floor evidence | Completed |
 
 Future multi-tenant and fine-grained access work is intentionally **not** phased here beyond a placeholder reminder (§13).
 
@@ -143,9 +143,9 @@ Add BM25 lexical retrieval beside the current `pgvector` semantic search and fus
 
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
-| P9-01 | Hybrid retrieval: ParadeDB BM25, current semantic search, and RRF | P3-02, P8-01 | In progress | Requirements and validation approved 2026-12-26. Design and task list approved 2026-12-27. Tasks 1–17 approved. Hybrid-search migration applied by the human. Numeric BM25 floor deferred until judged evaluation. Complete only after validation, human review, and merge |
+| P9-01 | Hybrid retrieval: ParadeDB BM25, current semantic search, and RRF | P3-02, P8-01 | Completed | Merged to `master` 2026-12-27. Post-merge `npm test` on `master`: 110/110 pass. Ask uses hybrid retrieval. Numeric BM25 floor remains deferred (Q-H10). |
 
-**Exit criteria:** Ask uses the approved hybrid retrieval path; READY-only, citations, and insufficient-evidence rules remain intact; existing Ask UI and `POST /answers` response shape stay unchanged.
+**Exit criteria:** Met — Ask uses the approved hybrid retrieval path; READY-only, citations, and insufficient-evidence rules remain intact; existing Ask UI and `POST /answers` response shape stay unchanged. The production BM25 floor stays deferred until judged evaluation.
 
 ## 13. Explicitly later (not scheduled for initial delivery)
 
@@ -159,9 +159,9 @@ Add BM25 lexical retrieval beside the current `pgvector` semantic search and fus
 
 ## 14. Progress summary
 
-- **Completed:** Phases 0–6; P7-01–P7-05; Phase 8 custom-prompt API and Settings UI (all merged to `master`).
-- **In progress:** P7-06 docs sync on `feature/docs-sync`; P9-01 hybrid retrieval on `feature/hybrid-search`.
-- **Next:** Human review and merge of hybrid-search P9-01, then post-merge validation on `master`. P7-06 still needs human review, merge, and post-merge validation before Phase 7 is marked complete.
+- **Completed:** Phases 0–6; P7-01–P7-05; Phase 8 custom-prompt API and Settings UI; Phase 9 hybrid retrieval (all merged to `master`).
+- **In progress:** P7-06 docs sync on `feature/docs-sync`.
+- **Next:** Human review, merge, and post-merge validation of P7-06 before Phase 7 is marked complete. Q-H10 judged BM25-floor evaluation remains deferred.
 - **Not started:** LATER-01–LATER-05.
 
 ## 15. Relationship to other documents

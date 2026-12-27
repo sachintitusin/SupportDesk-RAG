@@ -1,6 +1,6 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Requirements
 
-> **Roadmap:** P9-01 Hybrid retrieval (BM25 + semantic + RRF) — specs in progress  
+> **Roadmap:** P9-01 Hybrid retrieval (BM25 + semantic + RRF) — merged to `master` 2026-12-27
 > **Branch:** `feature/hybrid-search`  
 > **Status:** Requirements and validation approved 2026-12-26  
 > **Delivery:** Backend-only; existing Ask UI unchanged

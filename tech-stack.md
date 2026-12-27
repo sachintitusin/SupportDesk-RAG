@@ -86,7 +86,7 @@ Auth for the initial scope is approved: email/password, JWT Bearer tokens, admin
 
 LLM / embeddings / retrieval for the initial scope is approved (Phase 3): OpenAI embeddings + chat, `pgvector` similarity search, embeddings required before document `READY`.
 
-P9-01 hybrid retrieval is implemented on `feature/hybrid-search` and is not complete until validation, human review, and merge. Ask retrieves up to 20 BM25 candidates and 20 cosine candidates, fuses them with RRF (`k` = 60, equal weights), applies the dual-floor evidence rule, and sends at most 5 eligible chunks to the LLM. Defaults are configurable. `RETRIEVAL_MIN_BM25` stays unset until Q-H10 records an evaluated production floor. The human applies the hybrid-search migration (TECH-007).
+P9-01 hybrid retrieval is merged to `master`. Ask retrieves up to 20 BM25 candidates and 20 cosine candidates, fuses them with RRF (`k` = 60, equal weights), applies the dual-floor evidence rule, and sends at most 5 eligible chunks to the LLM. Defaults are configurable. `RETRIEVAL_MIN_BM25` stays unset until Q-H10 records an evaluated production floor. The human applies the hybrid-search migration (TECH-007).
 
 Frontend app and design-system baseline are approved (2026-12-13): React + Vite TypeScript SPA, shadcn/ui.
 

@@ -1,6 +1,6 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Validation
 
-> **Status:** Approved 2026-12-26  
+> **Status:** Approved 2026-12-26; post-merge validation passed 2026-12-27  
 > **Branch:** `feature/hybrid-search`  
 > **Depends on:** This feature’s `requirements.md`
 

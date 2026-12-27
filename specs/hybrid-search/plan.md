@@ -1,10 +1,10 @@
 # Hybrid retrieval (BM25 + semantic + RRF) — Plan
 
-> **Status:** Tasks 1–17 approved 2026-12-27 — awaiting feature review and merge  
+> **Status:** Merged to `master` 2026-12-27 — post-merge validation passed  
 > **Depends on:** Approved `requirements.md` and `validation.md` (2026-12-26)  
 > **Branch:** `feature/hybrid-search`
 
-Design decisions and the §10 task list are approved. Tasks 1–17 were approved. P9-01 stays incomplete until validation, human review, and merge.
+Design decisions and the §10 task list are approved. Tasks 1–17 were approved. P9-01 was merged to `master`. Post-merge `npm test` on `master` passed: 110/110. Q-H10 remains deferred.
 
 ## 1. Ask flow
 
@@ -378,4 +378,6 @@ Task 15 was approved 2026-12-27. After the hybrid Ask switch, authorization, val
 
 Task 16 was approved 2026-12-27. `npm test` in `backend/` passed twice: 110 tests, 110 pass, 0 fail.
 
-Task 17 was approved 2026-12-27. `backend/README.md` and `tech-stack.md` record the pinned ParadeDB image, hybrid-search migration, and retrieval settings. P9-01 stays incomplete until validation, human review, and merge.
+Task 17 was approved 2026-12-27. `backend/README.md` and `tech-stack.md` record the pinned ParadeDB image, hybrid-search migration, and retrieval settings.
+
+P9-01 was merged to `master` 2026-12-27. Post-merge validation on `master`: `npm test` 110/110 pass. Ask still uses `retrieveHybridChunks`. Q-H10 remains deferred.

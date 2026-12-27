@@ -43,7 +43,7 @@ flowchart LR
 
 ## Tech at a glance
 
-**Backend:** TypeScript, Express, Prisma, PostgreSQL + `pgvector`, OpenAI embeddings/chat. Local Postgres via Docker.
+**Backend:** TypeScript, Express, Prisma, PostgreSQL 16 with `pgvector` and ParadeDB `pg_search`, OpenAI embeddings/chat. Local Postgres via Docker.
 
 **Frontend:** React + Vite TypeScript SPA (no SSR), shadcn-style UI, IBM Plex Sans. Internal dashboard—not a public SEO site. See [`frontend/README.md`](frontend/README.md).
 
