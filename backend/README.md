@@ -16,9 +16,9 @@ Local Postgres uses the pinned image `paradedb/paradedb:0.28.4-pg16` in `docker-
 
 The hybrid-search migration enables `pg_search` and creates `DocumentChunk_paradedb_idx` with `USING paradedb (id, content)`. Apply that migration before `npm run dev` or `npm test`. If Ask cannot find `pg_search` or the BM25 index, it fails clearly and does not fall back to unfiltered chunks.
 
-```powershell
+```bash
 docker compose up -d
-copy .env.example .env
+cp .env.example .env
 # set OPENAI_API_KEY in .env for live upload/ask
 npm install
 npx prisma migrate dev
@@ -67,7 +67,7 @@ Ask responses keep the existing shape and do not include BM25, RRF, or similarit
 
 ## Tests
 
-```powershell
+```bash
 npm test
 ```
 
@@ -111,38 +111,38 @@ Replace tokens after login. Do not commit real API keys.
 
 ### Admin login and create agent
 
-```powershell
+```bash
 # login
-curl.exe -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d "{\"email\":\"admin@example.com\",\"password\":\"AdminPassword123!\"}"
+curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d '{"email":"admin@example.com","password":"AdminPassword123!"}'
 
 # create agent (use admin token)
-curl.exe -X POST http://localhost:3000/agents -H "Authorization: Bearer ADMIN_TOKEN" -H "Content-Type: application/json" -d "{\"email\":\"agent@example.com\",\"password\":\"AgentPassword123!\"}"
+curl -X POST http://localhost:3000/agents -H "Authorization: Bearer ADMIN_TOKEN" -H "Content-Type: application/json" -d '{"email":"agent@example.com","password":"AgentPassword123!"}'
 ```
 
 ### Upload a document
 
-```powershell
-curl.exe -X POST http://localhost:3000/documents -H "Authorization: Bearer ADMIN_TOKEN" -F "file=@test_docs/acme_desk_faq.md"
+```bash
+curl -X POST http://localhost:3000/documents -H "Authorization: Bearer ADMIN_TOKEN" -F "file=@test_docs/acme_desk_faq.md"
 ```
 
 Successful processing returns `status: "READY"`. Embedding or extract failures return `status: "FAILED"` with `failureReason`.
 
 ### Admin custom prompt
 
-```powershell
-curl.exe -X GET http://localhost:3000/settings/custom-prompt -H "Authorization: Bearer ADMIN_TOKEN"
+```bash
+curl -X GET http://localhost:3000/settings/custom-prompt -H "Authorization: Bearer ADMIN_TOKEN"
 
-curl.exe -X PUT http://localhost:3000/settings/custom-prompt -H "Authorization: Bearer ADMIN_TOKEN" -H "Content-Type: application/json" -d "{\"customPrompt\":\"Prefer a concise tone. When related content exists, say so clearly.\"}"
+curl -X PUT http://localhost:3000/settings/custom-prompt -H "Authorization: Bearer ADMIN_TOKEN" -H "Content-Type: application/json" -d '{"customPrompt":"Prefer a concise tone. When related content exists, say so clearly."}'
 
-curl.exe -X POST http://localhost:3000/settings/custom-prompt/reset -H "Authorization: Bearer ADMIN_TOKEN"
+curl -X POST http://localhost:3000/settings/custom-prompt/reset -H "Authorization: Bearer ADMIN_TOKEN"
 ```
 
 ### Agent ask
 
-```powershell
-curl.exe -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d "{\"email\":\"agent@example.com\",\"password\":\"AgentPassword123!\"}"
+```bash
+curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d '{"email":"agent@example.com","password":"AgentPassword123!"}'
 
-curl.exe -X POST http://localhost:3000/answers -H "Authorization: Bearer AGENT_TOKEN" -H "Content-Type: application/json" -d "{\"question\":\"What is Acme Desk and who is it for?\"}"
+curl -X POST http://localhost:3000/answers -H "Authorization: Bearer AGENT_TOKEN" -H "Content-Type: application/json" -d '{"question":"What is Acme Desk and who is it for?"}'
 ```
 
 Success shape:
