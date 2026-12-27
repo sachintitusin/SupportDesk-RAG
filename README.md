@@ -22,11 +22,11 @@ flowchart TD
   q --> k[BM25 keyword search<br/>ParadeDB]
   v --> f[Reciprocal Rank Fusion]
   k --> f
-  f --> g{Passes the similarity<br/>cutoff?}
-  g -- no --> n[Insufficient evidence]
-  g -- yes --> l[LLM answers from<br/>the top excerpts]
+  f --> g{Any fused excerpt usable?<br/>similarity cutoff, or later BM25 floor}
+  g -- no --> n[Insufficient evidence<br/>LLM is not called]
+  g -- yes --> l[LLM answers from<br/>the top eligible excerpts]
   l --> a[Answer with sources]
-  l --> n
+  l --> n2[Insufficient evidence]
 ```
 
 ## Decisions worth a look
