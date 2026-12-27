@@ -62,7 +62,7 @@ agentsRouter.delete(
   requireRole(Role.ADMINISTRATOR),
   async (req, res) => {
     try {
-      await removeSupportAgent(req.params.id);
+      await removeSupportAgent(String(req.params.id));
       res.status(204).send();
     } catch (error) {
       if (error instanceof AgentServiceError) {
