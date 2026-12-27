@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/index.js",
+    "start": "node dist/src/index.js",
     "test": "tsx --test --test-concurrency=1 tests/auth.test.ts tests/agents.test.ts tests/documents.test.ts tests/answers.test.ts tests/settings.test.ts tests/scenarios.test.ts tests/retrievalConfig.test.ts tests/rrf.test.ts tests/evidence.test.ts tests/lexicalRetrieval.test.ts tests/semanticRetrieval.test.ts tests/scoreCompletion.test.ts tests/hybridRetrieval.test.ts",
     "test:watch": "tsx --test --watch --test-concurrency=1 tests/auth.test.ts tests/agents.test.ts tests/documents.test.ts tests/answers.test.ts tests/settings.test.ts tests/scenarios.test.ts tests/retrievalConfig.test.ts tests/rrf.test.ts tests/evidence.test.ts tests/lexicalRetrieval.test.ts tests/semanticRetrieval.test.ts tests/scoreCompletion.test.ts tests/hybridRetrieval.test.ts",
     "prisma:generate": "prisma generate",
