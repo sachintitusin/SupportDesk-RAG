@@ -1,5 +1,7 @@
 # SupportDesk
 
+[![CI](https://github.com/sachintitusin/SupportDesk---documents/actions/workflows/ci.yml/badge.svg)](https://github.com/sachintitusin/SupportDesk---documents/actions/workflows/ci.yml)
+
 **Ask a question about company documents. Get an answer with its sources, or an honest "I can't answer that."**
 
 Support agents lose time digging through policies, FAQs and manuals while a customer waits. SupportDesk lets an administrator upload those documents once, so agents can ask questions in plain language and check the evidence before replying. It helps the agent; it never messages customers itself.
