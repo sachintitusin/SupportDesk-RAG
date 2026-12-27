@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import { DocumentStatus } from "@prisma/client";
-import { completeCosineScores } from "../src/answers/scoreCompletion.js";
+import {
+  completeBm25Scores,
+  completeCosineScores,
+} from "../src/answers/scoreCompletion.js";
+import { retrieveBm25Candidates } from "../src/answers/lexicalRetrieval.js";
 import { retrieveSemanticCandidates } from "../src/answers/semanticRetrieval.js";
 import { formatVectorLiteral } from "../src/llm/vectorLiteral.js";
 import { prisma as appPrisma } from "../src/prisma.js";
@@ -181,3 +185,151 @@ describe("cosine score completion", () => {
     assert.deepEqual([...completed.keys()], [requested.chunkId]);
   });
 });
+
+describe("BM25 score completion", () => {
+  beforeEach(async () => {
+    await resetDatabase();
+    await seedAdministrator();
+  });
+
+  it("IT-H5-01: scores a cosine-only candidate outside the original BM25 top 20 with the restricted ID query", async () => {
+    const question = "TOPBM25TOKEN refund policy";
+
+    for (let index = 0; index < 20; index += 1) {
+      await seedEmbeddedChunk({
+        filename: `bm25-near-${index}.txt`,
+        status: DocumentStatus.READY,
+        content: `TOPBM25TOKEN TOPBM25TOKEN TOPBM25TOKEN refund policy neighbour ${index}`,
+        embedText: null,
+      });
+    }
+
+    const outside = await seedEmbeddedChunk({
+      filename: "cosine-only.txt",
+      status: DocumentStatus.READY,
+      content: "TOPBM25TOKEN appears once in this weaker lexical chunk",
+      embedText: null,
+    });
+
+    const bm25Top20 = await retrieveBm25Candidates(question);
+    assert.equal(
+      bm25Top20.some((row) => row.chunkId === outside.chunkId),
+      false,
+    );
+
+    const completed = await completeBm25Scores([outside.chunkId], question);
+    const state = completed.get(outside.chunkId);
+
+    assert.equal(state?.bm25Matched, true);
+    assert.equal(typeof state?.bm25Score, "number");
+    assert.equal(completed.size, 1);
+  });
+
+  it("IT-H5-02: reuses the original question text with the same any-token match", async () => {
+    const ready = await seedEmbeddedChunk({
+      filename: "policy.txt",
+      status: DocumentStatus.READY,
+      content: "POL-REFUND covers unused items.",
+      embedText: null,
+    });
+
+    const completed = await completeBm25Scores(
+      [ready.chunkId],
+      "what is the POL-REFUND policy?",
+    );
+
+    assert.equal(completed.get(ready.chunkId)?.bm25Matched, true);
+    assert.equal(typeof completed.get(ready.chunkId)?.bm25Score, "number");
+  });
+
+  it("IT-H5-03: records a non-matching READY candidate as unmatched with a null score, not zero", async () => {
+    const ready = await seedEmbeddedChunk({
+      filename: "other.txt",
+      status: DocumentStatus.READY,
+      content: "Warehouse lighting must be inspected every quarter.",
+      embedText: null,
+    });
+
+    const completed = await completeBm25Scores(
+      [ready.chunkId],
+      "POL-ZX9-NOMATCH",
+    );
+    const state = completed.get(ready.chunkId);
+
+    assert.equal(state?.bm25Matched, false);
+    assert.equal(state?.bm25Score, null);
+    assert.notEqual(state?.bm25Score, 0);
+  });
+
+  it("IT-H5-06: keeps the READY join so PROCESSING and FAILED chunks stay unmatched", async () => {
+    const processing = await seedEmbeddedChunk({
+      filename: "processing.txt",
+      status: DocumentStatus.PROCESSING,
+      content: "READYBM25TOKEN processing chunk",
+      embedText: null,
+    });
+    const failed = await seedEmbeddedChunk({
+      filename: "failed.txt",
+      status: DocumentStatus.FAILED,
+      content: "READYBM25TOKEN failed chunk",
+      embedText: null,
+    });
+    const ready = await seedEmbeddedChunk({
+      filename: "ready.txt",
+      status: DocumentStatus.READY,
+      content: "READYBM25TOKEN ready chunk",
+      embedText: null,
+    });
+
+    const completed = await completeBm25Scores(
+      [processing.chunkId, failed.chunkId, ready.chunkId],
+      "READYBM25TOKEN",
+    );
+
+    assert.deepEqual(completed.get(processing.chunkId), {
+      bm25Matched: false,
+      bm25Score: null,
+    });
+    assert.deepEqual(completed.get(failed.chunkId), {
+      bm25Matched: false,
+      bm25Score: null,
+    });
+    assert.equal(completed.get(ready.chunkId)?.bm25Matched, true);
+  });
+
+  it("IT-H5-07: completes missing BM25 scores for several IDs in one batched query", async () => {
+    const first = await seedEmbeddedChunk({
+      filename: "one.txt",
+      status: DocumentStatus.READY,
+      content: "BATCHBM25TOKEN first chunk",
+      embedText: null,
+    });
+    const second = await seedEmbeddedChunk({
+      filename: "two.txt",
+      status: DocumentStatus.READY,
+      content: "BATCHBM25TOKEN second chunk",
+      embedText: null,
+    });
+
+    const original = appPrisma.$queryRawUnsafe.bind(appPrisma);
+    let calls = 0;
+    appPrisma.$queryRawUnsafe = ((...args: Parameters<typeof original>) => {
+      calls += 1;
+      return original(...args);
+    }) as typeof appPrisma.$queryRawUnsafe;
+
+    try {
+      const completed = await completeBm25Scores(
+        [first.chunkId, second.chunkId],
+        "BATCHBM25TOKEN",
+      );
+
+      assert.equal(calls, 1);
+      assert.equal(completed.get(first.chunkId)?.bm25Matched, true);
+      assert.equal(completed.get(second.chunkId)?.bm25Matched, true);
+    } finally {
+      appPrisma.$queryRawUnsafe = original;
+    }
+  });
+});
+
