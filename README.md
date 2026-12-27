@@ -22,7 +22,7 @@ flowchart TD
   q --> k[BM25 keyword search<br/>ParadeDB]
   v --> f[Reciprocal Rank Fusion]
   k --> f
-  f --> g{Relevant enough?}
+  f --> g{Passes the similarity<br/>cutoff?}
   g -- no --> n[Insufficient evidence]
   g -- yes --> l[LLM answers from<br/>the top excerpts]
   l --> a[Answer with sources]
@@ -38,7 +38,7 @@ flowchart TD
 
 ## Run it locally
 
-You need Node.js 22+, Docker and an OpenAI API key.
+You need Node.js 22.12+, Docker and an OpenAI API key.
 
 ```bash
 # Backend: http://localhost:3000
