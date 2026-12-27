@@ -2,7 +2,7 @@ import { composeAnswerSystemPrompt } from "../llm/answerSystemPrompt.js";
 import { getLlmClient } from "../llm/llmRegistry.js";
 import { INSUFFICIENT_EVIDENCE_MESSAGE } from "../llm/types.js";
 import { getCustomPrompt } from "../settings/settingsService.js";
-import { retrieveReadyChunks } from "./retrieval.js";
+import { retrieveHybridChunks } from "./retrieval.js";
 
 export class AnswerServiceError extends Error {
   constructor(
@@ -70,7 +70,7 @@ function toSources(
   }));
 }
 
-// Embed question, retrieve READY chunks, then answer only from those excerpts.
+// Embed question, retrieve eligible READY chunks, then answer only from those excerpts.
 export async function askQuestion(rawQuestion: unknown): Promise<AnswerResponse> {
   const question = validateQuestion(rawQuestion);
   const llm = getLlmClient();
@@ -80,7 +80,7 @@ export async function askQuestion(rawQuestion: unknown): Promise<AnswerResponse>
     throw new AnswerServiceError("Failed to embed question", 502);
   }
 
-  const retrieved = await retrieveReadyChunks(queryEmbedding);
+  const retrieved = await retrieveHybridChunks(question, queryEmbedding);
   const sources = toSources(retrieved);
 
   // No usable hits means we must not invent an answer.

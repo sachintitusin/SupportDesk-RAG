@@ -4,6 +4,8 @@ import { DocumentStatus, Role } from "@prisma/client";
 import bcrypt from "bcrypt";
 import request from "supertest";
 import { createApp } from "../src/app.js";
+import { formatVectorLiteral } from "../src/llm/vectorLiteral.js";
+import { deterministicEmbed } from "./deterministicEmbed.js";
 import {
   ADMIN_EMAIL,
   ADMIN_PASSWORD,
@@ -168,5 +170,133 @@ describe("agent answers", () => {
 
     assert.equal(empty.status, 400);
     assert.equal(whitespace.status, 400);
+  });
+
+  async function seedReadyChunk(options: {
+    filename: string;
+    content: string;
+    embedText?: string;
+  }): Promise<{ documentId: string; chunkId: string }> {
+    const document = await prisma.document.create({
+      data: {
+        originalFilename: options.filename,
+        contentType: "text/plain",
+        sizeBytes: options.content.length,
+        status: DocumentStatus.READY,
+        uploadedById: (
+          await prisma.user.findFirstOrThrow({ where: { email: ADMIN_EMAIL } })
+        ).id,
+        chunks: {
+          create: [{ index: 0, content: options.content }],
+        },
+      },
+      include: { chunks: true },
+    });
+
+    const chunkId = document.chunks[0]!.id;
+    await prisma.$executeRawUnsafe(
+      `UPDATE "DocumentChunk" SET embedding = $1::vector WHERE id = $2`,
+      formatVectorLiteral(
+        deterministicEmbed(options.embedText ?? options.content),
+      ),
+      chunkId,
+    );
+
+    return { documentId: document.id, chunkId };
+  }
+
+  it("TS-018: returns insufficient evidence and does not call the LLM when no chunk meets either floor", async () => {
+    await seedReadyChunk({
+      filename: "cafeteria.txt",
+      content: "Cafeteria soup is tomato on Mondays.",
+    });
+
+    let completeCalls = 0;
+    useFakeLlm({
+      complete: async () => {
+        completeCalls += 1;
+        return {
+          status: "answered",
+          answer: "This answer must not be generated.",
+        };
+      },
+    });
+
+    const token = await agentToken();
+    const response = await request(app)
+      .post("/answers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ question: "quantum payroll encryption" });
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.status, "insufficient_evidence");
+    assert.equal(completeCalls, 0);
+    assert.deepEqual(response.body.sources, []);
+  });
+
+  it("TS-019: does not treat weak BM25 overlap as usable evidence when the cosine floor fails", async () => {
+    await seedReadyChunk({
+      filename: "weak.txt",
+      content: "Warehouse notes mention the word policy once.",
+      embedText: "cafeteria soup tomato monday",
+    });
+
+    let completeCalls = 0;
+    useFakeLlm({
+      complete: async () => {
+        completeCalls += 1;
+        return {
+          status: "answered",
+          answer: "This answer must not be generated.",
+        };
+      },
+    });
+
+    const token = await agentToken();
+    const response = await request(app)
+      .post("/answers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ question: "policy zebra quantum encryption" });
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.status, "insufficient_evidence");
+    assert.equal(completeCalls, 0);
+    assert.equal(
+      (response.body.sources ?? []).some(
+        (source: { originalFilename: string }) =>
+          source.originalFilename === "weak.txt",
+      ),
+      false,
+    );
+  });
+
+  it("cites a READY exact-token chunk that hybrid retrieval keeps even when it is outside the current cosine top 5", async () => {
+    for (let index = 0; index < 5; index += 1) {
+      await seedReadyChunk({
+        filename: `decoy-${index}.txt`,
+        content: `refund policy refund policy refund policy notes ${index}`,
+      });
+    }
+    const target = await seedReadyChunk({
+      filename: "target.txt",
+      content: "POLSWITCH14X identifies the refund exception.",
+    });
+
+    const token = await agentToken();
+    const response = await request(app)
+      .post("/answers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ question: "POLSWITCH14X refund policy" });
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.status, "answered");
+    assert.equal(
+      response.body.sources.some(
+        (source: { documentId: string }) => source.documentId === target.documentId,
+      ),
+      true,
+    );
+    assert.equal("similarity" in (response.body.sources[0] ?? {}), false);
+    assert.equal("bm25Score" in response.body, false);
   });
 });

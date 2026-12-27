@@ -73,7 +73,7 @@ export async function retrieveReadyChunks(
 }
 
 // Hybrid path: 20+20 candidates, RRF, score completion, dual floor, then top-k.
-// Ask still calls retrieveReadyChunks until the later switch.
+// Ask uses this path. retrieveReadyChunks remains the previous cosine-only helper.
 export async function retrieveHybridChunks(
   question: string,
   queryEmbedding: number[],

@@ -203,7 +203,7 @@ describe("hybrid retrieval orchestration", () => {
     );
   });
 
-  it("leaves the current Ask retrieval path on top-5 cosine search with the similarity floor", async () => {
+  it("keeps retrieveReadyChunks on top-5 cosine search with the similarity floor", async () => {
     await seedEmbeddedChunk({
       filename: "weak.txt",
       content: "Cafeteria soup is tomato on Mondays.",

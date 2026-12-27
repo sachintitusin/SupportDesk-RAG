@@ -143,7 +143,7 @@ Add BM25 lexical retrieval beside the current `pgvector` semantic search and fus
 
 | ID | Item | Depends on | Status | Notes |
 |---|---|---|---|---|
-| P9-01 | Hybrid retrieval: ParadeDB BM25, current semantic search, and RRF | P3-02, P8-01 | In progress | Requirements and validation approved 2026-12-26. Design and task list approved 2026-12-27. Tasks 1–12 approved. Hybrid-search migration applied by the human. Task 13 complete, awaiting review. Numeric BM25 floor deferred until judged evaluation. Complete only after validation, human review, and merge |
+| P9-01 | Hybrid retrieval: ParadeDB BM25, current semantic search, and RRF | P3-02, P8-01 | In progress | Requirements and validation approved 2026-12-26. Design and task list approved 2026-12-27. Tasks 1–13 approved. Hybrid-search migration applied by the human. Task 14 complete, awaiting review. Numeric BM25 floor deferred until judged evaluation. Complete only after validation, human review, and merge |
 
 **Exit criteria:** Ask uses the approved hybrid retrieval path; READY-only, citations, and insufficient-evidence rules remain intact; existing Ask UI and `POST /answers` response shape stay unchanged.
 
@@ -161,7 +161,7 @@ Add BM25 lexical retrieval beside the current `pgvector` semantic search and fus
 
 - **Completed:** Phases 0–6; P7-01–P7-05; Phase 8 custom-prompt API and Settings UI (all merged to `master`).
 - **In progress:** P7-06 docs sync on `feature/docs-sync`; P9-01 hybrid retrieval on `feature/hybrid-search`.
-- **Next:** Human review of hybrid-search Task 13. P7-06 still needs human review, merge, and post-merge validation before Phase 7 is marked complete.
+- **Next:** Human review of hybrid-search Task 14. P7-06 still needs human review, merge, and post-merge validation before Phase 7 is marked complete.
 - **Not started:** LATER-01–LATER-05.
 
 ## 15. Relationship to other documents
